@@ -8,15 +8,15 @@
   };
 
   const SHOTS = {
-    'dash-dark': { src: 'assets/shots/bg-photo.png', url: 'canvas.instructure.com · Dashboard (Dark)', alt: 'StudyRoom dark mode Canvas dashboard' },
-    'dash-light': { src: 'assets/shots/bg-photo-light.png', url: 'canvas.instructure.com · Dashboard (Light)', alt: 'StudyRoom light mode Canvas dashboard' },
+    'dash-light': { src: 'assets/shots/dash-light.png', url: 'canvas.instructure.com · Dashboard (Light)', alt: 'StudyRoom light mode Canvas dashboard' },
+    'dash-dark': { src: 'assets/shots/dash-dark.png', url: 'canvas.instructure.com · Dashboard (Dark)', alt: 'StudyRoom dark mode Canvas dashboard' },
     stickers: { src: 'assets/shots/customize-stickers.png', url: 'Customize · Cover Art & Mix-and-match Stickers', alt: 'StudyRoom cover art and multi-select stickers' },
     themes: { src: 'assets/shots/dark-theme-0.png', url: 'Settings · 8 Themes, Accent & Fonts', alt: 'StudyRoom Themes and Fonts settings' },
     schedule: { src: 'assets/shots/dark-schedule-0.png', url: 'Settings · Personal Dates & Reminders', alt: 'StudyRoom Classes and Schedule settings' },
   };
 
-  const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
-  const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+  const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 
   // Wire Install + Coffee links from CONFIG.
   const installNote = document.getElementById('install-note');
@@ -31,7 +31,7 @@
         if (location.hash !== '#/' && location.hash !== '') location.hash = '#/';
         if (installNote) {
           installNote.textContent = 'Chrome Web Store listing coming soon. Works on instructure.com and self-hosted school Canvas sites.';
-          installNote.style.color = 'var(--primary)';
+          installNote.style.color = 'var(--ink)';
         }
       });
     }
@@ -45,14 +45,14 @@
   const stageUrl = document.getElementById('stage-url');
   const stageTabs = [...document.querySelectorAll('.stage__tab')];
   function setShot(key) {
-    const info = SHOTS[key] || SHOTS['dash-dark'];
+    const info = SHOTS[key] || SHOTS['dash-light'];
     if (stageImg) { stageImg.src = info.src; stageImg.alt = info.alt; }
     if (stageUrl) stageUrl.textContent = info.url;
     stageTabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.shot === key)));
   }
   stageTabs.forEach((b) => b.addEventListener('click', () => setShot(b.dataset.shot)));
 
-  // Theme Toggle (also syncs initial hero preview to light/dark)
+  // Theme Toggle (defaults to airy light stone; switches cleanly to dark)
   const themeBtn = document.getElementById('theme-toggle');
   function paintTheme() {
     const dark = document.documentElement.dataset.theme === 'dark';
@@ -61,7 +61,7 @@
       themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#121110' : '#f6f3ed');
+    if (meta) meta.setAttribute('content', dark ? '#141413' : '#eceae3');
   }
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
