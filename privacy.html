@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | StudyRoom for Canvas</title>
+  <meta name="description" content="Privacy Policy for StudyRoom for Canvas Chrome extension. No account is needed, and no data is ever collected.">
+  <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sr-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="./">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg>
+        </span>
+        <span>StudyRoom</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="./">Overview</a>
+        <a class="nav__link" href="privacy.html" aria-current="page">Privacy</a>
+        <a class="nav__link" href="./#/legal">Legal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="doc">
+      <div class="wrap doc__in">
+        <a class="doc__back" href="./">&larr; Back to StudyRoom</a>
+        <div class="doc__head">
+          <h1>Privacy Policy</h1>
+          <p class="doc__meta">StudyRoom for Canvas &middot; Last updated December 2, 2026</p>
+        </div>
+        <div class="doc__card">
+          <div class="doc__sect">
+            <p>No account is needed, and no data is ever collected. Grades, classes, and activity stay on your computer and are never shared anywhere. There is no server, no sign-in, no tracking, and no ads.</p>
+          </div>
+          <div class="doc__sect">
+            <h2>1. Data sent to external servers</h2>
+            <p>None. Personal information, Canvas grades, coursework, browsing history, and usage data are never collected, sold, rented, or sent to any server or third party.</p>
+          </div>
+          <div class="doc__sect">
+            <h2>2. Data read inside your browser</h2>
+            <p>To restyle Canvas and show upcoming deadlines, StudyRoom reads information strictly inside your browser while you visit Canvas (<code>*.instructure.com</code> or a custom Canvas domain you turn on yourself). It uses your existing signed-in session to read active courses, planner items, and due dates for the Up Next panel, calendar dots, reminder banner, and desktop alerts. None of this leaves your computer.</p>
+          </div>
+          <div class="doc__sect">
+            <h2>3. Data saved in Chrome</h2>
+            <ul>
+              <li><strong>Local storage (<code>chrome.storage.local</code>):</strong> Saves settings, course nicknames, pinned courses, cover pictures you upload, personal due dates, class times, dismissed reminders, and cached course and deadline data. Uploaded pictures, personal dates, and class times stay only on this computer.</li>
+              <li><strong>Chrome Sync (<code>chrome.storage.sync</code>):</strong> Syncs lightweight visual settings (theme, accent color, font, reading size and spacing, sticker choice, ambient sound choice, volume, warm light level, and non-image saved theme presets) across browsers signed into your Chrome profile, handled by Google Chrome.</li>
+            </ul>
+          </div>
+          <div class="doc__sect">
+            <h2>4. Optional stock cover photos</h2>
+            <p>If you choose an optional stock photo cover pack inside Customize, StudyRoom downloads the chosen photo once from Lorem Picsum (<code>picsum.photos</code>, Unsplash License) with no cookies and no referrer header, resizes it, and caches it locally. Built-in covers, uploaded pictures, stickers, and all 13 ambient sounds work locally with no external requests.</p>
+          </div>
+          <div class="doc__sect">
+            <h2>5. Optional coffee link</h2>
+            <p>The Info dialog includes an optional "Buy me a coffee" link that opens an external website in a new tab under that site's own privacy policy. StudyRoom does not handle payments or see payment details.</p>
+          </div>
+          <div class="doc__sect">
+            <h2>6. Deleting your data</h2>
+            <ul>
+              <li>Turning StudyRoom OFF removes all StudyRoom styling and panels from Canvas right away.</li>
+              <li>Uninstalling StudyRoom from <code>chrome://extensions</code> deletes all local extension storage. Chrome Sync data can also be cleared in Chrome settings.</li>
+            </ul>
+          </div>
+          <div class="doc__sect">
+            <h2>7. Contact</h2>
+            <p>Questions about this privacy policy or StudyRoom for Canvas? Email <a href="mailto:manahari.dahal1@gmail.com">manahari.dahal1@gmail.com</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p class="foot__legal">I made StudyRoom on my own. Not affiliated with, endorsed by, or supported by Instructure, Inc. (Canvas LMS) or any school.</p>
+      <div class="foot__links">
+        <a href="./">Overview</a>
+        <a href="./#/legal">Legal &amp; Attribution</a>
+        <a href="mailto:manahari.dahal1@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

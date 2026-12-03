@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyRoom for Canvas | A calmer Canvas for every semester</title>
+  <meta name="description" content="A free Chrome extension that gives Canvas LMS tidy navigation, 8 themes, local cover photos, ambient study sounds, warm light, and deadline reminders. No account needed, and no data is ever collected.">
+  <meta name="theme-color" content="#121110">
+  <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <meta property="og:title" content="StudyRoom for Canvas">
+  <meta property="og:description" content="A calmer Canvas with 8 themes, local cover photos, ambient study sounds, and deadline reminders. No account needed, and no data is ever collected.">
+  <meta property="og:image" content="assets/shots/bg-photo.png">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sr-theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a class="brand" href="#/">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z"/></svg>
+        </span>
+        <span>StudyRoom</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="#/" data-route="home">Overview</a>
+        <a class="nav__link" href="#/privacy" data-route="privacy">Privacy</a>
+        <a class="nav__link" href="#/legal" data-route="legal">Legal</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme" title="Switch theme"></button>
+        <a class="btn btn--primary btn--sm" data-install href="#install">Add to Chrome</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== OVERVIEW VIEW ==================== -->
+    <div class="view" data-view="home">
+      <section class="hero" data-enter>
+        <div class="wrap">
+          <div class="hero__head">
+            <span class="hero__eyebrow"><span class="hero__dot" aria-hidden="true"></span>Free Chrome extension for Canvas LMS</span>
+            <h1 class="hero__title">A <em>calmer</em> Canvas for every semester</h1>
+            <p class="hero__sub">Tidy navigation, deadlines, 8 themes, your own cover photos, ambient study sounds, and warm light. No account needed, and no data is ever collected.</p>
+            <div class="hero__cta" id="install">
+              <a class="btn btn--primary" data-install href="#install">Add to Chrome</a>
+              <a class="btn" href="#/privacy">Privacy notes</a>
+              <a class="btn btn--ghost" data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+            </div>
+            <p class="hero__note" id="install-note">Works on instructure.com and self-hosted school Canvas sites. Turn it off anytime in one click.</p>
+          </div>
+
+          <div class="stage">
+            <div class="stage__tabs" role="tablist" aria-label="Preview StudyRoom screens">
+              <button class="stage__tab" type="button" role="tab" aria-selected="true" data-shot="dash-dark">Dashboard Dark</button>
+              <button class="stage__tab" type="button" role="tab" aria-selected="false" data-shot="dash-light">Dashboard Light</button>
+              <button class="stage__tab" type="button" role="tab" aria-selected="false" data-shot="stickers">Covers &amp; Stickers</button>
+              <button class="stage__tab" type="button" role="tab" aria-selected="false" data-shot="themes">Themes &amp; Fonts</button>
+              <button class="stage__tab" type="button" role="tab" aria-selected="false" data-shot="schedule">Classes &amp; Schedule</button>
+            </div>
+            <div class="frame">
+              <div class="frame__bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span class="frame__url" id="stage-url">canvas.instructure.com</span>
+              </div>
+              <img class="frame__img" id="stage-img" src="assets/shots/bg-photo.png" alt="StudyRoom for Canvas workspace preview">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--alt" aria-label="Core promises">
+        <div class="wrap">
+          <div class="pillars">
+            <article class="pillar">
+              <span class="pillar__ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c.8-3.3 3.4-5 6.5-5s5.7 1.7 6.5 5"/></svg>
+              </span>
+              <h3>No account needed</h3>
+              <p>Install from Chrome, open Canvas, and start studying right away. No sign-ups, no paywalls, and no ads.</p>
+            </article>
+            <article class="pillar">
+              <span class="pillar__ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7 2.5v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6l7-2.5z"/></svg>
+              </span>
+              <h3>No data is ever collected</h3>
+              <p>Grades, classes, and activity stay on your computer and are never shared anywhere. There is no server and no tracking.</p>
+            </article>
+            <article class="pillar">
+              <span class="pillar__ic" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+              </span>
+              <h3>Turn it off anytime</h3>
+              <p>StudyRoom restyles Canvas without hiding native Canvas information. One switch brings back regular Canvas right away.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="features">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Everything in one calm workspace</h2>
+            <p>Built to reduce visual noise on Canvas without taking away a single link, grade, or assignment.</p>
+          </div>
+
+          <div class="features">
+            <div class="feat">
+              <div class="feat__copy">
+                <span class="feat__kicker">Themes &amp; covers</span>
+                <h3>8 warm palettes, your own photos, and mix-and-match stickers</h3>
+                <p>Switch between Minimal Light, Warm Paper, Sage, Campus Blue, Blossom, Midnight Zinc, Cozy Dark, and OLED Pure Black with Modern or Solid accent styles.</p>
+                <ul class="feat__list">
+                  <li>Upload or drop your own cover pictures, saved only on your computer</li>
+                  <li>Pick one or mix several from 12 original sticker sets</li>
+                  <li>Auto-shuffle cover packs hourly, daily, or weekly</li>
+                </ul>
+              </div>
+              <div class="shot">
+                <img src="assets/shots/customize-stickers.png" alt="StudyRoom Customize dialog with cover art and multi-select stickers">
+              </div>
+            </div>
+
+            <div class="feat feat--flip">
+              <div class="feat__copy">
+                <span class="feat__kicker">Let’s study</span>
+                <h3>13 built-in study sounds and gentle warm light</h3>
+                <p>Play Rain, Coffee shop, Lo-fi study, Ocean waves, Fireplace, or colored noise generated right inside Chrome, then shrink the player to a small floating bar.</p>
+                <ul class="feat__list">
+                  <li>Audio keeps playing as you move between Canvas pages</li>
+                  <li>Click-through amber warm light for late-night reading</li>
+                  <li>Ends cleanly when you close the browser</li>
+                </ul>
+              </div>
+              <div class="shot shot--portrait">
+                <img src="assets/shots/focus-running.png" alt="StudyRoom Let's study ambient sound player and warm light">
+              </div>
+            </div>
+
+            <div class="feat">
+              <div class="feat__copy">
+                <span class="feat__kicker">Classes &amp; deadlines</span>
+                <h3>Weekly class times, personal dates, and reading comfort</h3>
+                <p>See upcoming work due in 24 hours or this week alongside Canvas To Do, paste syllabus dates, and tune reading text size, line spacing, or OpenDyslexic font.</p>
+                <ul class="feat__list">
+                  <li>Optional 24-hour and 2-hour desktop reminders</li>
+                  <li>Blur grades in one click when studying in public</li>
+                  <li>Crunch mode focuses the Dashboard on a single class</li>
+                </ul>
+              </div>
+              <div class="shot">
+                <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule and deadline reminders settings">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--alt">
+        <div class="wrap">
+          <div class="close-cta">
+            <div class="close-cta__copy">
+              <h2>Make Canvas feel calmer today</h2>
+              <p>I built StudyRoom to keep Canvas easier to use, with no paywalls or ads. Try it in Chrome or buy me a coffee if it helps with your semester.</p>
+            </div>
+            <div class="close-cta__btns">
+              <a class="btn btn--primary" data-install href="#install">Add to Chrome</a>
+              <a class="btn" data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PRIVACY VIEW ==================== -->
+    <div class="view" data-view="privacy" hidden>
+      <section class="doc">
+        <div class="wrap doc__in">
+          <a class="doc__back" href="#/">&larr; Back to StudyRoom</a>
+          <div class="doc__head">
+            <h1>Privacy Policy</h1>
+            <p class="doc__meta">StudyRoom for Canvas &middot; Last updated December 2, 2026</p>
+          </div>
+          <div class="doc__card">
+            <div class="doc__sect">
+              <p>No account is needed, and no data is ever collected. Grades, classes, and activity stay on your computer and are never shared anywhere. There is no server, no sign-in, no tracking, and no ads.</p>
+            </div>
+            <div class="doc__sect">
+              <h2>1. Data sent to external servers</h2>
+              <p>None. Personal information, Canvas grades, coursework, browsing history, and usage data are never collected, sold, rented, or sent to any server or third party.</p>
+            </div>
+            <div class="doc__sect">
+              <h2>2. Data read inside your browser</h2>
+              <p>To restyle Canvas and show upcoming deadlines, StudyRoom reads information strictly inside your browser while you visit Canvas (<code>*.instructure.com</code> or a custom Canvas domain you turn on yourself). It uses your existing signed-in session to read active courses, planner items, and due dates for the Up Next panel, calendar dots, reminder banner, and desktop alerts. None of this leaves your computer.</p>
+            </div>
+            <div class="doc__sect">
+              <h2>3. Data saved in Chrome</h2>
+              <ul>
+                <li><strong>Local storage (<code>chrome.storage.local</code>):</strong> Saves settings, course nicknames, pinned courses, cover pictures you upload, personal due dates, class times, dismissed reminders, and cached course and deadline data. Uploaded pictures, personal dates, and class times stay only on this computer.</li>
+                <li><strong>Chrome Sync (<code>chrome.storage.sync</code>):</strong> Syncs lightweight visual settings (theme, accent color, font, reading size and spacing, sticker choice, ambient sound choice, volume, warm light level, and non-image saved theme presets) across browsers signed into your Chrome profile, handled by Google Chrome.</li>
+              </ul>
+            </div>
+            <div class="doc__sect">
+              <h2>4. Optional stock cover photos</h2>
+              <p>If you choose an optional stock photo cover pack inside Customize, StudyRoom downloads the chosen photo once from Lorem Picsum (<code>picsum.photos</code>, Unsplash License) with no cookies and no referrer header, resizes it, and caches it locally. Built-in covers, uploaded pictures, stickers, and all 13 ambient sounds work locally with no external requests.</p>
+            </div>
+            <div class="doc__sect">
+              <h2>5. Optional coffee link</h2>
+              <p>The Info dialog includes an optional "Buy me a coffee" link that opens an external website in a new tab under that site's own privacy policy. StudyRoom does not handle payments or see payment details.</p>
+            </div>
+            <div class="doc__sect">
+              <h2>6. Deleting your data</h2>
+              <ul>
+                <li>Turning StudyRoom OFF removes all StudyRoom styling and panels from Canvas right away.</li>
+                <li>Uninstalling StudyRoom from <code>chrome://extensions</code> deletes all local extension storage. Chrome Sync data can also be cleared in Chrome settings.</li>
+              </ul>
+            </div>
+            <div class="doc__sect">
+              <h2>7. Contact</h2>
+              <p>Questions about this privacy policy or StudyRoom for Canvas? Email <a href="mailto:manahari.dahal1@gmail.com">manahari.dahal1@gmail.com</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== LEGAL VIEW ==================== -->
+    <div class="view" data-view="legal" hidden>
+      <section class="doc">
+        <div class="wrap doc__in">
+          <a class="doc__back" href="#/">&larr; Back to StudyRoom</a>
+          <div class="doc__head">
+            <h1>Legal Notice &amp; Attribution</h1>
+            <p class="doc__meta">StudyRoom for Canvas &middot; Last updated December 2, 2026</p>
+          </div>
+          <div class="doc__card">
+            <div class="doc__sect">
+              <h2>1. Disclaimer &amp; Trademarks</h2>
+              <p>I built StudyRoom for Canvas on my own. It is not affiliated with, endorsed by, sponsored by, or connected with Instructure, Inc. (the maker of Canvas LMS) or with any school, college, or university.</p>
+              <p>"Canvas" and "Canvas LMS" are registered trademarks of Instructure, Inc. Theme names and color palettes (such as Campus Blue or Blossom) are general presets and do not represent any school or institution.</p>
+            </div>
+            <div class="doc__sect">
+              <h2>2. Terms of Use &amp; No Warranty</h2>
+              <p>StudyRoom is shared "as is" and "as available," with no warranty of any kind, express or implied.</p>
+              <ul>
+                <li><strong>Official Canvas data comes first:</strong> Canvas LMS can change its page structure or API behavior at any time. Always double-check official deadlines, assignment instructions, announcements, submissions, and grades directly in Canvas.</li>
+                <li><strong>Reversible restyling:</strong> Switching StudyRoom OFF restores regular Canvas right away.</li>
+                <li><strong>Limitation of liability:</strong> To the maximum extent allowed by law, I am not liable for any missed deadlines, grade misunderstandings, data loss, or other damages from using or being unable to use this extension.</li>
+              </ul>
+            </div>
+            <div class="doc__sect">
+              <h2>3. Free to Use &amp; Voluntary Support</h2>
+              <p>StudyRoom is free to install and use with no paywalls, subscriptions, or ads. Any "Buy me a coffee" link is completely optional and does not unlock extra features or create a service contract.</p>
+            </div>
+            <div class="doc__sect">
+              <h2>4. Third-Party Licenses &amp; Attribution</h2>
+              <ul>
+                <li><strong>Fonts:</strong> Geist (SIL Open Font License 1.1), Instrument Serif (SIL Open Font License 1.1), Newsreader (SIL Open Font License 1.1), and OpenDyslexic (SIL Open Font License 1.1).</li>
+                <li><strong>Optional stock cover photos:</strong> Loaded from Lorem Picsum (<code>picsum.photos</code>) under the Unsplash License only when selected.</li>
+                <li><strong>Ambient study sounds:</strong> All 13 soundscapes are generated locally in real time using the browser's Web Audio API.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p class="foot__legal">I made StudyRoom on my own. Not affiliated with, endorsed by, or supported by Instructure, Inc. (Canvas LMS) or any school.</p>
+      <div class="foot__links">
+        <a href="#/privacy">Privacy Policy</a>
+        <a href="#/legal">Legal &amp; Attribution</a>
+        <a data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+        <a href="mailto:manahari.dahal1@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
