@@ -7,14 +7,6 @@
     COFFEE_URL: 'https://buymeacoffee.com/',
   };
 
-  const SHOTS = {
-    'dash-light': { src: 'assets/shots/dash-light.png', url: 'canvas.instructure.com · Dashboard (Light)', alt: 'StudyRoom light mode Canvas dashboard' },
-    'dash-dark': { src: 'assets/shots/dash-dark.png', url: 'canvas.instructure.com · Dashboard (Dark)', alt: 'StudyRoom dark mode Canvas dashboard' },
-    stickers: { src: 'assets/shots/customize-stickers.png', url: 'Customize · Cover Art & Mix-and-match Stickers', alt: 'StudyRoom cover art and multi-select stickers' },
-    themes: { src: 'assets/shots/dark-theme-0.png', url: 'Settings · 8 Themes, Accent & Fonts', alt: 'StudyRoom Themes and Fonts settings' },
-    schedule: { src: 'assets/shots/dark-schedule-0.png', url: 'Settings · Personal Dates & Reminders', alt: 'StudyRoom Classes and Schedule settings' },
-  };
-
   const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
   const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 
@@ -40,19 +32,131 @@
     el.href = CONFIG.COFFEE_URL;
   }
 
-  // Interactive Screenshot Stage
-  const stageImg = document.getElementById('stage-img');
-  const stageUrl = document.getElementById('stage-url');
-  const stageTabs = [...document.querySelectorAll('.stage__tab')];
-  function setShot(key) {
-    const info = SHOTS[key] || SHOTS['dash-light'];
-    if (stageImg) { stageImg.src = info.src; stageImg.alt = info.alt; }
-    if (stageUrl) stageUrl.textContent = info.url;
-    stageTabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.shot === key)));
-  }
-  stageTabs.forEach((b) => b.addEventListener('click', () => setShot(b.dataset.shot)));
+  // Hero Carousel
+  const track = document.getElementById('carousel-track');
+  const slides = track ? [...track.querySelectorAll('.carousel__slide')] : [];
+  const dotsWrap = document.getElementById('carousel-dots');
+  const countEl = document.getElementById('carousel-count');
+  const captionEl = document.getElementById('carousel-caption');
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
 
-  // Theme Toggle (defaults to airy light stone; switches cleanly to dark)
+  let slideIdx = 0;
+  const dots = [];
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  if (dotsWrap && slides.length) {
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'carousel__dot';
+      d.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+      dots.push(d);
+    });
+  }
+
+  function goTo(i) {
+    if (!slides.length || !track) return;
+    slideIdx = ((i % slides.length) + slides.length) % slides.length;
+    track.style.transform = `translate3d(-${slideIdx * 100}%, 0, 0)`;
+    if (countEl) countEl.textContent = `${pad2(slideIdx + 1)} / ${pad2(slides.length)}`;
+    const btn = slides[slideIdx].querySelector('[data-zoom]');
+    if (captionEl) captionEl.textContent = btn?.dataset.label || '';
+    dots.forEach((d, idx) => d.setAttribute('aria-current', String(idx === slideIdx)));
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => goTo(slideIdx - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goTo(slideIdx + 1));
+
+  // Touch swipe on hero carousel
+  if (track) {
+    let startX = 0;
+    track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) goTo(slideIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
+
+  // Fullscreen Lightbox Viewer (works on every clickable image across the page)
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbCount = document.getElementById('lightbox-count');
+  const lbClose = document.getElementById('lightbox-close');
+  const lbPrev = document.getElementById('lightbox-prev');
+  const lbNext = document.getElementById('lightbox-next');
+
+  // Collect unique images in page order so users can browse cleanly without duplicates.
+  const zoomTriggers = [...document.querySelectorAll('[data-zoom]')];
+  const uniqueShots = [];
+  const srcToIdx = new Map();
+  zoomTriggers.forEach((btn) => {
+    const img = btn.querySelector('img');
+    if (!img) return;
+    const src = img.getAttribute('src');
+    if (!srcToIdx.has(src)) {
+      srcToIdx.set(src, uniqueShots.length);
+      uniqueShots.push({ src, alt: img.alt || '', label: btn.dataset.label || img.alt || '' });
+    }
+    btn.addEventListener('click', () => openLightbox(srcToIdx.get(src), btn));
+  });
+
+  let lbIdx = 0;
+  let lastTrigger = null;
+
+  function renderLightbox() {
+    const item = uniqueShots[lbIdx];
+    if (!item || !lbImg) return;
+    lbImg.src = item.src;
+    lbImg.alt = item.alt;
+    if (lbTitle) lbTitle.textContent = item.label;
+    if (lbCount) lbCount.textContent = `${pad2(lbIdx + 1)} / ${pad2(uniqueShots.length)}`;
+  }
+
+  function openLightbox(idx, trigger) {
+    if (!lightbox || !uniqueShots.length) return;
+    lbIdx = ((idx % uniqueShots.length) + uniqueShots.length) % uniqueShots.length;
+    lastTrigger = trigger || null;
+    renderLightbox();
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+
+  function stepLightbox(delta) {
+    lbIdx = ((lbIdx + delta) % uniqueShots.length + uniqueShots.length) % uniqueShots.length;
+    renderLightbox();
+  }
+
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lbPrev) lbPrev.addEventListener('click', () => stepLightbox(-1));
+  if (lbNext) lbNext.addEventListener('click', () => stepLightbox(1));
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('lightbox__stage') || e.target.classList.contains('lightbox__img-wrap')) {
+        closeLightbox();
+      }
+    });
+  }
+  addEventListener('keydown', (e) => {
+    if (lightbox && !lightbox.hidden) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') stepLightbox(-1);
+      else if (e.key === 'ArrowRight') stepLightbox(1);
+    }
+  });
+
+  // Theme Toggle (defaults to airy light stone; syncs carousel to dark/light dashboard if on slide 0 or 1)
   const themeBtn = document.getElementById('theme-toggle');
   function paintTheme() {
     const dark = document.documentElement.dataset.theme === 'dark';
@@ -69,12 +173,11 @@
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('sr-theme', next); } catch {}
       paintTheme();
-      const curTab = stageTabs.find((b) => b.getAttribute('aria-selected') === 'true')?.dataset.shot;
-      if (curTab === 'dash-dark' || curTab === 'dash-light') setShot(next === 'dark' ? 'dash-dark' : 'dash-light');
+      if (slideIdx === 0 || slideIdx === 1) goTo(next === 'dark' ? 1 : 0);
     });
   }
   paintTheme();
-  setShot(document.documentElement.dataset.theme === 'dark' ? 'dash-dark' : 'dash-light');
+  goTo(document.documentElement.dataset.theme === 'dark' ? 1 : 0);
 
   // Hash SPA Router (#/, #/privacy, #/legal)
   const views = [...document.querySelectorAll('.view[data-view]')];

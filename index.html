@@ -75,19 +75,51 @@
             <p class="hero__note" id="install-note">Works on instructure.com and self-hosted school Canvas sites. Turn it off anytime in one click.</p>
           </div>
 
-          <div class="stage">
-            <div class="stage__frame">
-              <img class="stage__img" id="stage-img" src="assets/shots/dash-light.png" alt="StudyRoom for Canvas workspace preview">
-            </div>
-            <div class="stage__bar">
-              <div class="stage__tabs" role="tablist" aria-label="Preview StudyRoom screens">
-                <button class="stage__tab" type="button" role="tab" aria-selected="true" data-shot="dash-light">Dashboard Light</button>
-                <button class="stage__tab" type="button" role="tab" aria-selected="false" data-shot="dash-dark">Dashboard Dark</button>
-                <button class="stage__tab" type="button" role="tab" aria-selected="false" data-shot="stickers">Covers &amp; Stickers</button>
-                <button class="stage__tab" type="button" role="tab" aria-selected="false" data-shot="themes">Themes &amp; Fonts</button>
-                <button class="stage__tab" type="button" role="tab" aria-selected="false" data-shot="schedule">Classes &amp; Schedule</button>
+          <div class="carousel" aria-roledescription="carousel" aria-label="StudyRoom screenshots">
+            <div class="carousel__viewport">
+              <div class="carousel__track" id="carousel-track">
+                <div class="carousel__slide">
+                  <button class="zoomable" type="button" data-zoom data-label="Dashboard (Light)" aria-label="View Dashboard (Light) full screen">
+                    <img src="assets/shots/dash-light.png" alt="StudyRoom light mode Canvas dashboard">
+                  </button>
+                </div>
+                <div class="carousel__slide">
+                  <button class="zoomable" type="button" data-zoom data-label="Dashboard (Dark)" aria-label="View Dashboard (Dark) full screen">
+                    <img src="assets/shots/dash-dark.png" alt="StudyRoom dark mode Canvas dashboard">
+                  </button>
+                </div>
+                <div class="carousel__slide">
+                  <button class="zoomable" type="button" data-zoom data-label="Covers &amp; mix-and-match stickers" aria-label="View Covers and stickers full screen">
+                    <img src="assets/shots/customize-stickers.png" alt="StudyRoom cover art and multi-select stickers">
+                  </button>
+                </div>
+                <div class="carousel__slide">
+                  <button class="zoomable" type="button" data-zoom data-label="8 themes, accents &amp; fonts" aria-label="View Themes and fonts full screen">
+                    <img src="assets/shots/dark-theme-0.png" alt="StudyRoom Themes and Fonts settings">
+                  </button>
+                </div>
+                <div class="carousel__slide">
+                  <button class="zoomable" type="button" data-zoom data-label="Classes, dates &amp; reminders" aria-label="View Classes and schedule full screen">
+                    <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule and desktop reminders">
+                  </button>
+                </div>
               </div>
-              <span class="stage__url" id="stage-url">canvas.instructure.com &middot; Dashboard (Light)</span>
+            </div>
+
+            <div class="carousel__controls">
+              <div class="carousel__meta">
+                <span class="carousel__count" id="carousel-count">01 / 05</span>
+                <span class="carousel__caption" id="carousel-caption">Dashboard (Light)</span>
+              </div>
+              <div class="carousel__nav">
+                <div class="carousel__dots" id="carousel-dots" aria-label="Choose slide"></div>
+                <button class="carousel__btn" id="carousel-prev" type="button" aria-label="Previous screenshot">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button class="carousel__btn" id="carousel-next" type="button" aria-label="Next screenshot">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -118,13 +150,19 @@
 
           <div class="strip">
             <div class="strip__item">
-              <img src="assets/shots/light-theme-0.png" alt="StudyRoom light theme settings panel">
+              <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Light theme settings" aria-label="View light theme settings full screen">
+                <img src="assets/shots/light-theme-0.png" alt="StudyRoom light theme settings panel">
+              </button>
             </div>
             <div class="strip__item">
-              <img src="assets/shots/customize-stickers.png" alt="StudyRoom cover art and multi-select stickers">
+              <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Covers &amp; stickers" aria-label="View covers and stickers full screen">
+                <img src="assets/shots/customize-stickers.png" alt="StudyRoom cover art and multi-select stickers">
+              </button>
             </div>
             <div class="strip__item">
-              <img src="assets/shots/dark-classes-0.png" alt="StudyRoom classes and schedule settings">
+              <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Classes settings" aria-label="View classes settings full screen">
+                <img src="assets/shots/dark-classes-0.png" alt="StudyRoom classes and schedule settings">
+              </button>
             </div>
           </div>
         </div>
@@ -171,7 +209,9 @@
 
           <div class="concept__body">
             <div class="concept__media">
-              <img src="assets/shots/dash-dark.png" alt="StudyRoom dark dashboard showing Up Next deadlines and courses">
+              <button class="zoomable" type="button" data-zoom data-label="Dashboard (Dark)" aria-label="View Dark Dashboard full screen">
+                <img src="assets/shots/dash-dark.png" alt="StudyRoom dark dashboard showing Up Next deadlines and courses">
+              </button>
             </div>
 
             <div class="facts">
@@ -215,8 +255,10 @@
 
             <div class="gallery">
               <article class="card-clean">
-                <div class="card-clean__frame card-clean__frame--dark">
-                  <img src="assets/shots/focus-running.png" alt="StudyRoom Let's study ambient sound player and warm light">
+                <div class="card-clean__frame">
+                  <button class="zoomable zoomable--dark" type="button" data-zoom data-label="Let's study sounds &amp; warm light" aria-label="View Let's study player full screen">
+                    <img src="assets/shots/focus-running.png" alt="StudyRoom Let's study ambient sound player and warm light">
+                  </button>
                 </div>
                 <div class="card-clean__text">
                   <h3>Let’s study sounds and warm light</h3>
@@ -226,7 +268,9 @@
 
               <article class="card-clean">
                 <div class="card-clean__frame">
-                  <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule, personal dates, and desktop reminders">
+                  <button class="zoomable" type="button" data-zoom data-label="Schedule &amp; desktop reminders" aria-label="View Schedule and reminders full screen">
+                    <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule, personal dates, and desktop reminders">
+                  </button>
                 </div>
                 <div class="card-clean__text">
                   <h3>Weekly classes, personal dates, and alerts</h3>
@@ -397,6 +441,25 @@
       </div>
     </div>
   </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+    <div class="lightbox__top">
+      <span class="lightbox__title" id="lightbox-title"></span>
+      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close viewer">Close &times;</button>
+    </div>
+    <div class="lightbox__stage">
+      <button class="lightbox__arrow" id="lightbox-prev" type="button" aria-label="Previous image">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="lightbox__img-wrap">
+        <img class="lightbox__img" id="lightbox-img" src="" alt="">
+      </div>
+      <button class="lightbox__arrow" id="lightbox-next" type="button" aria-label="Next image">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="lightbox__foot" id="lightbox-count"></div>
+  </div>
 
   <script src="app.js"></script>
 </body>
