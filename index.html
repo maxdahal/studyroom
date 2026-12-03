@@ -34,6 +34,7 @@
 
       <nav class="nav" aria-label="Primary">
         <a class="nav__link" href="#/" data-route="home">Overview</a>
+        <a class="nav__link" href="#/feedback" data-route="feedback">Feedback</a>
         <a class="nav__link" href="#/privacy" data-route="privacy">Privacy</a>
         <a class="nav__link" href="#/legal" data-route="legal">Legal</a>
       </nav>
@@ -332,6 +333,87 @@
       </section>
     </div>
 
+    <!-- ==================== FEEDBACK VIEW ==================== -->
+    <div class="view" data-view="feedback" hidden>
+      <section class="doc">
+        <div class="wrap">
+          <div class="doc__head">
+            <a class="doc__back" href="#/">&larr; Back to StudyRoom</a>
+            <h1>Feedback &amp; Bug Reports</h1>
+            <p class="doc__meta">Report a layout issue on Canvas, suggest a feature, or ask a question.</p>
+          </div>
+
+          <div class="fb-layout">
+            <div class="fb-aside">
+              <h2>Before you send</h2>
+              <p>No Canvas data, grades, or account details are attached automatically. Only what you type in this form is included.</p>
+              <p>If something looks misaligned on a specific Canvas page, letting me know which page (Dashboard, Assignments, Grades, or Inbox) helps me reproduce it quickly.</p>
+            </div>
+
+            <form class="fb-card" id="feedback-form" novalidate>
+              <div class="fb-field">
+                <span class="fb-label">What are you sharing?</span>
+                <div class="fb-types" role="radiogroup" aria-label="Feedback type">
+                  <label class="fb-type">
+                    <input type="radio" name="fb-kind" value="Bug report" checked>
+                    <span>Bug report</span>
+                  </label>
+                  <label class="fb-type">
+                    <input type="radio" name="fb-kind" value="Feature idea">
+                    <span>Feature idea</span>
+                  </label>
+                  <label class="fb-type">
+                    <input type="radio" name="fb-kind" value="General feedback">
+                    <span>General feedback</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="fb-row">
+                <label class="fb-field">
+                  <span class="fb-label">Canvas page <span class="fb-opt">(optional)</span></span>
+                  <select class="fb-input" id="fb-page">
+                    <option value="">Choose a page...</option>
+                    <option value="Dashboard">Dashboard</option>
+                    <option value="Course page / Modules">Course page / Modules</option>
+                    <option value="Assignments / Quizzes">Assignments / Quizzes</option>
+                    <option value="Grades">Grades</option>
+                    <option value="Calendar / Inbox">Calendar / Inbox</option>
+                    <option value="Settings / Customize">Settings / Customize</option>
+                    <option value="Let's study sounds / Warm light">Let's study sounds / Warm light</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+
+                <label class="fb-field">
+                  <span class="fb-label">Extension version <span class="fb-opt">(optional)</span></span>
+                  <input class="fb-input" id="fb-version" type="text" placeholder="e.g. 4.0.0" maxlength="32">
+                </label>
+              </div>
+
+              <label class="fb-field">
+                <span class="fb-label">Short summary</span>
+                <input class="fb-input" id="fb-summary" type="text" placeholder="e.g. Right panel cuts off when sections are collapsed" maxlength="120" required>
+              </label>
+
+              <label class="fb-field">
+                <span class="fb-label">Details</span>
+                <textarea class="fb-input fb-textarea" id="fb-details" rows="5" placeholder="What happened, what you expected, or what you would like to see." required></textarea>
+              </label>
+
+              <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+
+              <div class="fb-actions">
+                <button class="btn btn--primary" type="submit" data-fb-action="email">Send by email</button>
+                <button class="btn" type="button" id="fb-github">Open on GitHub</button>
+                <button class="btn btn--subtle" type="button" id="fb-copy">Copy text</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <!-- ==================== PRIVACY VIEW ==================== -->
     <div class="view" data-view="privacy" hidden>
       <section class="doc">
@@ -467,6 +549,7 @@
     <div class="wrap foot__in">
       <p class="foot__legal">I made StudyRoom on my own. Not affiliated with, endorsed by, or supported by Instructure, Inc. (Canvas LMS) or any school.</p>
       <div class="foot__links">
+        <a href="#/feedback">Feedback &amp; Bugs</a>
         <a href="#/privacy">Privacy Policy</a>
         <a href="#/legal">Legal &amp; Attribution</a>
         <a data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>

@@ -179,26 +179,99 @@
   paintTheme();
   goTo(document.documentElement.dataset.theme === 'dark' ? 1 : 0);
 
-  // Hash SPA Router (#/, #/privacy, #/legal)
+  // Hash SPA Router (#/, #/feedback, #/privacy, #/legal)
   const views = [...document.querySelectorAll('.view[data-view]')];
   const navLinks = [...document.querySelectorAll('.nav__link[data-route]')];
   const TITLES = {
     home: 'StudyRoom for Canvas | A calmer Canvas for every semester',
+    feedback: 'Feedback & Bug Reports | StudyRoom for Canvas',
     privacy: 'Privacy Policy | StudyRoom for Canvas',
     legal: 'Legal Notice & Attribution | StudyRoom for Canvas',
   };
 
   function route() {
-    const raw = (location.hash || '#/').replace(/^#\/?/, '').split('?')[0].toLowerCase();
-    const target = raw === 'privacy' ? 'privacy' : raw === 'legal' ? 'legal' : 'home';
+    const hash = location.hash || '#/';
+    const [pathPart, queryPart = ''] = hash.replace(/^#\/?/, '').split('?');
+    const raw = pathPart.toLowerCase();
+    const target = raw === 'privacy' ? 'privacy' : raw === 'legal' ? 'legal' : raw === 'feedback' ? 'feedback' : 'home';
     views.forEach((v) => { v.hidden = v.dataset.view !== target; });
     navLinks.forEach((a) => {
       if (a.dataset.route === target) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     document.title = TITLES[target];
+    if (target === 'feedback' && queryPart) {
+      const qs = new URLSearchParams(queryPart);
+      const vInput = document.getElementById('fb-version');
+      if (vInput && !vInput.value && qs.get('v')) vInput.value = qs.get('v').slice(0, 32);
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   addEventListener('hashchange', route);
   route();
+
+  // Bug Report & Feedback Form (email, GitHub Issue, or clipboard copy — zero server tracking)
+  const fbForm = document.getElementById('feedback-form');
+  const fbSummary = document.getElementById('fb-summary');
+  const fbDetails = document.getElementById('fb-details');
+  const fbPage = document.getElementById('fb-page');
+  const fbVersion = document.getElementById('fb-version');
+  const fbStatus = document.getElementById('fb-status');
+  const fbGithub = document.getElementById('fb-github');
+  const fbCopy = document.getElementById('fb-copy');
+
+  function buildReport() {
+    const kind = fbForm?.querySelector('input[name="fb-kind"]:checked')?.value || 'Feedback';
+    const summary = (fbSummary?.value || '').trim();
+    const details = (fbDetails?.value || '').trim();
+    if (!summary || !details) {
+      if (fbStatus) fbStatus.textContent = 'Please add both a short summary and details before sending.';
+      (!summary ? fbSummary : fbDetails)?.focus();
+      return null;
+    }
+    const pageVal = (fbPage?.value || '').trim();
+    const verVal = (fbVersion?.value || '').trim();
+    const title = `[${kind}] ${summary}`;
+    const lines = [
+      `Type: ${kind}`,
+      pageVal ? `Canvas page: ${pageVal}` : null,
+      verVal ? `StudyRoom version: ${verVal}` : null,
+      '',
+      details,
+    ].filter((x) => x !== null);
+    return { title, body: lines.join('\n') };
+  }
+
+  if (fbForm) {
+    fbForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rep = buildReport();
+      if (!rep) return;
+      const mailto = `mailto:manahari.dahal1@gmail.com?subject=${encodeURIComponent(rep.title)}&body=${encodeURIComponent(rep.body)}`;
+      window.location.href = mailto;
+      if (fbStatus) fbStatus.textContent = 'Opened your email app with the report filled in.';
+    });
+  }
+  if (fbGithub) {
+    fbGithub.addEventListener('click', () => {
+      const rep = buildReport();
+      if (!rep) return;
+      const url = `https://github.com/maxdahal/studyroom/issues/new?title=${encodeURIComponent(rep.title)}&body=${encodeURIComponent(rep.body)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      if (fbStatus) fbStatus.textContent = 'Opened a pre-filled GitHub issue in a new tab.';
+    });
+  }
+  if (fbCopy) {
+    fbCopy.addEventListener('click', async () => {
+      const rep = buildReport();
+      if (!rep) return;
+      const full = `${rep.title}\n\n${rep.body}`;
+      try {
+        await navigator.clipboard.writeText(full);
+        if (fbStatus) fbStatus.textContent = 'Copied report to your clipboard.';
+      } catch {
+        if (fbStatus) fbStatus.textContent = 'Could not copy automatically. Try Send by email or Open on GitHub.';
+      }
+    });
+  }
 })();
