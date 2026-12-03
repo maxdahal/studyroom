@@ -1,10 +1,10 @@
 (() => {
   'use strict';
 
-  // Update these two links before publishing to Chrome Web Store:
+  // Update these two links when ready:
   const CONFIG = {
     CHROME_STORE_URL: '', // e.g. 'https://chromewebstore.google.com/detail/studyroom-for-canvas/<id>'
-    COFFEE_URL: 'https://buymeacoffee.com/',
+    COFFEE_URL: '',       // e.g. 'https://buymeacoffee.com/<your-handle>'
   };
 
   const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
@@ -29,7 +29,8 @@
     }
   }
   for (const el of document.querySelectorAll('[data-coffee]')) {
-    el.href = CONFIG.COFFEE_URL;
+    if (CONFIG.COFFEE_URL) el.href = CONFIG.COFFEE_URL;
+    else el.hidden = true;
   }
 
   // Hero Carousel
