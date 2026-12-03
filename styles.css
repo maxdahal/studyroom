@@ -239,7 +239,7 @@ button { font: inherit; color: inherit; }
 /* Hero Carousel */
 .carousel {
   display: grid;
-  gap: 16px;
+  gap: 12px;
 }
 .carousel__viewport {
   overflow: hidden;
@@ -271,7 +271,6 @@ button { font: inherit; color: inherit; }
 .carousel__controls {
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px;
-  padding-top: 2px;
 }
 .carousel__meta {
   display: inline-flex; align-items: center; gap: 12px;
