@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StudyRoom for Canvas | A calmer Canvas for every semester</title>
   <meta name="description" content="A free Chrome extension that gives Canvas LMS tidy navigation, 8 themes, local cover photos, ambient study sounds, warm light, and deadline reminders. No account needed, and no data is ever collected.">
-  <meta name="theme-color" content="#eceae3">
+  <meta name="theme-color" content="#f7f8fa">
   <link rel="icon" type="image/png" href="assets/icon-128.png">
   <meta property="og:title" content="StudyRoom for Canvas">
   <meta property="og:description" content="A calmer Canvas with 8 themes, local cover photos, ambient study sounds, and deadline reminders. No account needed, and no data is ever collected.">
@@ -29,7 +29,7 @@
   <header class="top">
     <div class="wrap top__in">
       <a class="brand" href="#/">
-        <span class="brand__dot" aria-hidden="true"></span>
+        <img class="brand__icon" src="assets/icon-48.png" alt="" width="24" height="24">
         <span>StudyRoom</span>
       </a>
 
@@ -50,19 +50,12 @@
     <!-- ==================== OVERVIEW VIEW ==================== -->
     <div class="view" data-view="home">
 
-      <!-- Masthead + Hero Canvas -->
+      <!-- Masthead + Hero Carousel -->
       <section class="hero" data-enter>
         <div class="wrap">
           <div class="hero__title-row">
-            <h1 class="hero__title">
-              <span class="hero__mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                  <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
-                </svg>
-              </span>
-              <span>StudyRoom for Canvas</span>
-            </h1>
-            <span class="hero__year">Chrome Extension &middot; Free</span>
+            <h1 class="hero__title">StudyRoom for Canvas</h1>
+            <span class="hero__tag">Free for Chrome</span>
           </div>
 
           <div class="hero__meta" id="install">
@@ -70,7 +63,7 @@
             <div class="hero__actions">
               <a class="btn btn--primary" data-install href="#install">Add to Chrome</a>
               <a class="btn" href="#/privacy">Privacy notes</a>
-              <a class="btn" data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+              <a class="btn btn--subtle" data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
             </div>
             <p class="hero__note" id="install-note">Works on instructure.com and self-hosted school Canvas sites. Turn it off anytime in one click.</p>
           </div>
@@ -78,7 +71,7 @@
           <div class="carousel" aria-roledescription="carousel" aria-label="StudyRoom screenshots">
             <div class="carousel__controls">
               <div class="carousel__meta">
-                <span class="carousel__count" id="carousel-count">01 / 05</span>
+                <span class="carousel__count" id="carousel-count">1 / 5</span>
                 <span class="carousel__caption" id="carousel-caption">Dashboard (Light)</span>
               </div>
               <div class="carousel__nav">
@@ -92,32 +85,34 @@
               </div>
             </div>
 
-            <div class="carousel__viewport">
-              <div class="carousel__track" id="carousel-track">
-                <div class="carousel__slide">
-                  <button class="zoomable" type="button" data-zoom data-label="Dashboard (Light)" aria-label="View Dashboard (Light) full screen">
-                    <img src="assets/shots/dash-light.png" alt="StudyRoom light mode Canvas dashboard">
-                  </button>
-                </div>
-                <div class="carousel__slide">
-                  <button class="zoomable" type="button" data-zoom data-label="Dashboard (Dark)" aria-label="View Dashboard (Dark) full screen">
-                    <img src="assets/shots/dash-dark.png" alt="StudyRoom dark mode Canvas dashboard">
-                  </button>
-                </div>
-                <div class="carousel__slide">
-                  <button class="zoomable" type="button" data-zoom data-label="Covers &amp; mix-and-match stickers" aria-label="View Covers and stickers full screen">
-                    <img src="assets/shots/customize-stickers.png" alt="StudyRoom cover art and multi-select stickers">
-                  </button>
-                </div>
-                <div class="carousel__slide">
-                  <button class="zoomable" type="button" data-zoom data-label="8 themes, accents &amp; fonts" aria-label="View Themes and fonts full screen">
-                    <img src="assets/shots/dark-theme-0.png" alt="StudyRoom Themes and Fonts settings">
-                  </button>
-                </div>
-                <div class="carousel__slide">
-                  <button class="zoomable" type="button" data-zoom data-label="Classes, dates &amp; reminders" aria-label="View Classes and schedule full screen">
-                    <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule and desktop reminders">
-                  </button>
+            <div class="carousel__mat">
+              <div class="carousel__viewport">
+                <div class="carousel__track" id="carousel-track">
+                  <div class="carousel__slide">
+                    <button class="zoomable" type="button" data-zoom data-label="Dashboard (Light)" aria-label="View Dashboard (Light) full screen">
+                      <img src="assets/shots/dash-light.png" alt="StudyRoom light mode Canvas dashboard">
+                    </button>
+                  </div>
+                  <div class="carousel__slide">
+                    <button class="zoomable" type="button" data-zoom data-label="Dashboard (Dark)" aria-label="View Dashboard (Dark) full screen">
+                      <img src="assets/shots/dash-dark.png" alt="StudyRoom dark mode Canvas dashboard">
+                    </button>
+                  </div>
+                  <div class="carousel__slide">
+                    <button class="zoomable" type="button" data-zoom data-label="Covers and mix-and-match stickers" aria-label="View Covers and stickers full screen">
+                      <img src="assets/shots/customize-stickers.png" alt="StudyRoom cover art and multi-select stickers">
+                    </button>
+                  </div>
+                  <div class="carousel__slide">
+                    <button class="zoomable" type="button" data-zoom data-label="8 themes, accents, and fonts" aria-label="View Themes and fonts full screen">
+                      <img src="assets/shots/dark-theme-0.png" alt="StudyRoom Themes and Fonts settings">
+                    </button>
+                  </div>
+                  <div class="carousel__slide">
+                    <button class="zoomable" type="button" data-zoom data-label="Classes, dates, and reminders" aria-label="View Classes and schedule full screen">
+                      <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule and desktop reminders">
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -125,11 +120,11 @@
         </div>
       </section>
 
-      <!-- Editorial 3-Column Overview + 3-Tile Strip -->
+      <!-- Editorial 3-Column Overview + 3-Tile Matte Strip -->
       <section class="sect">
         <div class="wrap">
           <div class="grid-3">
-            <div class="kicker">About the extension</div>
+            <div class="section-label">About</div>
 
             <div class="col-block">
               <h2>Built to keep Canvas quiet</h2>
@@ -150,48 +145,81 @@
 
           <div class="strip">
             <div class="strip__item">
-              <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Light theme settings" aria-label="View light theme settings full screen">
-                <img src="assets/shots/light-theme-0.png" alt="StudyRoom light theme settings panel">
-              </button>
+              <div class="strip__inner">
+                <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Light theme settings" aria-label="View light theme settings full screen">
+                  <img src="assets/shots/light-theme-0.png" alt="StudyRoom light theme settings panel">
+                </button>
+              </div>
             </div>
             <div class="strip__item">
-              <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Covers &amp; stickers" aria-label="View covers and stickers full screen">
-                <img src="assets/shots/customize-stickers.png" alt="StudyRoom cover art and multi-select stickers">
-              </button>
+              <div class="strip__inner">
+                <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Covers and stickers" aria-label="View covers and stickers full screen">
+                  <img src="assets/shots/customize-stickers.png" alt="StudyRoom cover art and multi-select stickers">
+                </button>
+              </div>
             </div>
             <div class="strip__item">
-              <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Classes settings" aria-label="View classes settings full screen">
-                <img src="assets/shots/dark-classes-0.png" alt="StudyRoom classes and schedule settings">
-              </button>
+              <div class="strip__inner">
+                <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Classes settings" aria-label="View classes settings full screen">
+                  <img src="assets/shots/dark-classes-0.png" alt="StudyRoom classes and schedule settings">
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Palette Swatches (Matches Dribbble Color Palette Section) -->
+      <!-- Miniature Canvas Theme Swatches -->
       <section class="sect">
         <div class="wrap">
           <div class="grid-3">
-            <div class="kicker">Color palettes</div>
+            <div class="section-label">Palettes</div>
 
             <div class="swatches-wrap">
               <p class="swatches-intro">Choose from 8 warm light and dark themes, pair them with Modern or Solid accents, and adjust reading text size, line spacing, or OpenDyslexic font.</p>
               <div class="swatches">
                 <div class="swatch swatch--paper">
-                  <div class="swatch__top"><span>Warm Paper</span><span class="swatch__dot"></span></div>
-                  <span class="swatch__hex">#F6F3ED</span>
+                  <div class="swatch__preview" aria-hidden="true">
+                    <div class="swatch__rail"><i></i><i></i><i></i></div>
+                    <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
+                  </div>
+                  <div class="swatch__meta">
+                    <span class="swatch__name">Warm Paper</span>
+                    <span class="swatch__hex">#F6F3ED</span>
+                  </div>
                 </div>
+
                 <div class="swatch swatch--sage">
-                  <div class="swatch__top"><span>Sage</span><span class="swatch__dot"></span></div>
-                  <span class="swatch__hex">#E6EDE6</span>
+                  <div class="swatch__preview" aria-hidden="true">
+                    <div class="swatch__rail"><i></i><i></i><i></i></div>
+                    <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
+                  </div>
+                  <div class="swatch__meta">
+                    <span class="swatch__name">Sage</span>
+                    <span class="swatch__hex">#EDF3ED</span>
+                  </div>
                 </div>
+
                 <div class="swatch swatch--blossom">
-                  <div class="swatch__top"><span>Blossom</span><span class="swatch__dot"></span></div>
-                  <span class="swatch__hex">#F6EAEE</span>
+                  <div class="swatch__preview" aria-hidden="true">
+                    <div class="swatch__rail"><i></i><i></i><i></i></div>
+                    <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
+                  </div>
+                  <div class="swatch__meta">
+                    <span class="swatch__name">Blossom</span>
+                    <span class="swatch__hex">#F8EFF2</span>
+                  </div>
                 </div>
-                <div class="swatch swatch--slate">
-                  <div class="swatch__top"><span>Cozy Dark</span><span class="swatch__dot"></span></div>
-                  <span class="swatch__hex">#2F3B4D</span>
+
+                <div class="swatch swatch--cozy">
+                  <div class="swatch__preview" aria-hidden="true">
+                    <div class="swatch__rail"><i></i><i></i><i></i></div>
+                    <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
+                  </div>
+                  <div class="swatch__meta">
+                    <span class="swatch__name">Cozy Dark</span>
+                    <span class="swatch__hex">#181614</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -199,19 +227,21 @@
         </div>
       </section>
 
-      <!-- Concept Showcase + Right-Column Key Numbers + Dark Slate Bar -->
+      <!-- Showcase + Right-Column Numerals + Clean White Split Callout -->
       <section class="sect">
         <div class="wrap concept">
           <div class="concept__head">
-            <h2 class="concept__title"><span class="concept__slash">//</span>Everything you need for a calmer semester in one workspace</h2>
+            <h2 class="concept__title">Everything you need for a calmer semester in one workspace</h2>
             <p class="concept__sub">See work due in 24 hours or this week beside Canvas To Do, personalize every course card with your own photos or stickers, and blur grades in one click when studying in public.</p>
           </div>
 
           <div class="concept__body">
             <div class="concept__media">
-              <button class="zoomable" type="button" data-zoom data-label="Dashboard (Dark)" aria-label="View Dark Dashboard full screen">
-                <img src="assets/shots/dash-dark.png" alt="StudyRoom dark dashboard showing Up Next deadlines and courses">
-              </button>
+              <div class="concept__media-inner">
+                <button class="zoomable" type="button" data-zoom data-label="Dashboard (Dark)" aria-label="View Dark Dashboard full screen">
+                  <img src="assets/shots/dash-dark.png" alt="StudyRoom dark dashboard showing Up Next deadlines and courses">
+                </button>
+              </div>
             </div>
 
             <div class="facts">
@@ -234,31 +264,33 @@
             </div>
           </div>
 
-          <div class="slate-bar">
-            <div class="slate-bar__col">
-              <h3><span>//</span>Your own cover photos, kept local</h3>
+          <div class="split-card">
+            <div class="split-card__col">
+              <h3>Your own cover photos, kept local</h3>
               <p>Upload or drop pictures from your computer onto any course card, or mix several sticker sets across your dashboard. Uploaded pictures never leave your browser.</p>
             </div>
-            <div class="slate-bar__col">
-              <h3><span>//</span>Reversible in a single click</h3>
+            <div class="split-card__col">
+              <h3>Reversible in a single click</h3>
               <p>StudyRoom only adds a calm layer on top of Canvas. Official Canvas assignments, links, and grades remain intact, and switching StudyRoom off restores default Canvas right away.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Asymmetric Feature Gallery: Let's study + Classes & Schedule -->
+      <!-- Study Tools Asymmetric Gallery -->
       <section class="sect">
         <div class="wrap">
           <div class="grid-3">
-            <div class="kicker">Study tools</div>
+            <div class="section-label">Study tools</div>
 
             <div class="gallery">
               <article class="card-clean">
-                <div class="card-clean__frame">
-                  <button class="zoomable zoomable--dark" type="button" data-zoom data-label="Let's study sounds &amp; warm light" aria-label="View Let's study player full screen">
-                    <img src="assets/shots/focus-running.png" alt="StudyRoom Let's study ambient sound player and warm light">
-                  </button>
+                <div class="card-clean__mat">
+                  <div class="card-clean__frame">
+                    <button class="zoomable zoomable--dark" type="button" data-zoom data-label="Let's study sounds and warm light" aria-label="View Let's study player full screen">
+                      <img src="assets/shots/focus-running.png" alt="StudyRoom Let's study ambient sound player and warm light">
+                    </button>
+                  </div>
                 </div>
                 <div class="card-clean__text">
                   <h3>Let’s study sounds and warm light</h3>
@@ -267,10 +299,12 @@
               </article>
 
               <article class="card-clean">
-                <div class="card-clean__frame">
-                  <button class="zoomable" type="button" data-zoom data-label="Schedule &amp; desktop reminders" aria-label="View Schedule and reminders full screen">
-                    <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule, personal dates, and desktop reminders">
-                  </button>
+                <div class="card-clean__mat">
+                  <div class="card-clean__frame">
+                    <button class="zoomable" type="button" data-zoom data-label="Schedule and desktop reminders" aria-label="View Schedule and reminders full screen">
+                      <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule, personal dates, and desktop reminders">
+                    </button>
+                  </div>
                 </div>
                 <div class="card-clean__text">
                   <h3>Weekly classes, personal dates, and alerts</h3>
@@ -282,7 +316,7 @@
         </div>
       </section>
 
-      <!-- Closing Call to Action -->
+      <!-- Closing Archival Midnight CTA -->
       <section class="sect">
         <div class="wrap">
           <div class="closing">
@@ -306,7 +340,7 @@
           <div class="doc__head">
             <a class="doc__back" href="#/">&larr; Back to StudyRoom</a>
             <h1>Privacy Policy</h1>
-            <p class="doc__meta">StudyRoom for Canvas &middot; Last updated December 2, 2026</p>
+            <p class="doc__meta">Last updated December 2, 2026</p>
           </div>
 
           <div class="doc__rows">
@@ -383,7 +417,7 @@
           <div class="doc__head">
             <a class="doc__back" href="#/">&larr; Back to StudyRoom</a>
             <h1>Legal Notice &amp; Attribution</h1>
-            <p class="doc__meta">StudyRoom for Canvas &middot; Last updated December 2, 2026</p>
+            <p class="doc__meta">Last updated December 2, 2026</p>
           </div>
 
           <div class="doc__rows">

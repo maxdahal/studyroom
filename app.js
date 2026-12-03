@@ -43,7 +43,6 @@
 
   let slideIdx = 0;
   const dots = [];
-  const pad2 = (n) => String(n).padStart(2, '0');
 
   if (dotsWrap && slides.length) {
     slides.forEach((_, i) => {
@@ -61,7 +60,7 @@
     if (!slides.length || !track) return;
     slideIdx = ((i % slides.length) + slides.length) % slides.length;
     track.style.transform = `translate3d(-${slideIdx * 100}%, 0, 0)`;
-    if (countEl) countEl.textContent = `${pad2(slideIdx + 1)} / ${pad2(slides.length)}`;
+    if (countEl) countEl.textContent = `${slideIdx + 1} / ${slides.length}`;
     const btn = slides[slideIdx].querySelector('[data-zoom]');
     if (captionEl) captionEl.textContent = btn?.dataset.label || '';
     dots.forEach((d, idx) => d.setAttribute('aria-current', String(idx === slideIdx)));
@@ -113,7 +112,7 @@
     lbImg.src = item.src;
     lbImg.alt = item.alt;
     if (lbTitle) lbTitle.textContent = item.label;
-    if (lbCount) lbCount.textContent = `${pad2(lbIdx + 1)} / ${pad2(uniqueShots.length)}`;
+    if (lbCount) lbCount.textContent = `${lbIdx + 1} / ${uniqueShots.length}`;
   }
 
   function openLightbox(idx, trigger) {
@@ -165,7 +164,7 @@
       themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#141413' : '#eceae3');
+    if (meta) meta.setAttribute('content', dark ? '#0d1017' : '#f7f8fa');
   }
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
