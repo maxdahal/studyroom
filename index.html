@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StudyRoom for Canvas | A calmer Canvas for every semester</title>
   <meta name="description" content="A free Chrome extension that gives Canvas LMS tidy navigation, 8 themes, local cover photos, ambient study sounds, warm light, and deadline reminders. No account needed, and no data is ever collected.">
-  <meta name="theme-color" content="#f7f8fa">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="assets/icon-128.png">
   <meta property="og:title" content="StudyRoom for Canvas">
   <meta property="og:description" content="A calmer Canvas with 8 themes, local cover photos, ambient study sounds, and deadline reminders. No account needed, and no data is ever collected.">
@@ -34,12 +34,16 @@
 
       <nav class="nav" aria-label="Primary">
         <a class="nav__link" href="#/" data-route="home">Overview</a>
-        <a class="nav__link" href="#/feedback" data-route="feedback">Feedback</a>
         <a class="nav__link" href="#/privacy" data-route="privacy">Privacy</a>
         <a class="nav__link" href="#/legal" data-route="legal">Legal</a>
       </nav>
 
       <div class="top__right">
+        <a class="fb-trigger nav__link" href="#/feedback" data-route="feedback">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+          <span>Give feedback</span>
+          <span class="fb-trigger__dot" aria-hidden="true"></span>
+        </a>
         <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme" title="Switch theme"></button>
         <a class="btn btn--primary btn--sm" data-install href="#install">Add to Chrome</a>
       </div>
@@ -346,69 +350,24 @@
           <div class="fb-layout">
             <div class="fb-aside">
               <h2>Before you send</h2>
-              <p>No Canvas data, grades, or account details are attached automatically. Only what you type in this form is included.</p>
-              <p>If something looks misaligned on a specific Canvas page, letting me know which page (Dashboard, Assignments, Grades, or Inbox) helps me reproduce it quickly.</p>
+              <p>No Canvas data, grades, or account details are attached automatically. Only what you enter in this form is sent.</p>
+              <p>If something looks misaligned on a specific Canvas page, picking the page and attaching a screenshot helps me reproduce it quickly. Please blur any grades or personal info.</p>
+              <p class="fb-aside__alt">Form not loading? <a id="fb-direct-link" href="https://tally.so/r/bZxEAo" target="_blank" rel="noopener noreferrer">Open it directly on Tally</a> or email <a href="mailto:manahari.dahal1@gmail.com">manahari.dahal1@gmail.com</a>.</p>
             </div>
 
-            <form class="fb-card" id="feedback-form" novalidate>
-              <div class="fb-field">
-                <span class="fb-label">What are you sharing?</span>
-                <div class="fb-types" role="radiogroup" aria-label="Feedback type">
-                  <label class="fb-type">
-                    <input type="radio" name="fb-kind" value="Bug report" checked>
-                    <span>Bug report</span>
-                  </label>
-                  <label class="fb-type">
-                    <input type="radio" name="fb-kind" value="Feature idea">
-                    <span>Feature idea</span>
-                  </label>
-                  <label class="fb-type">
-                    <input type="radio" name="fb-kind" value="General feedback">
-                    <span>General feedback</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="fb-row">
-                <label class="fb-field">
-                  <span class="fb-label">Canvas page <span class="fb-opt">(optional)</span></span>
-                  <select class="fb-input" id="fb-page">
-                    <option value="">Choose a page...</option>
-                    <option value="Dashboard">Dashboard</option>
-                    <option value="Course page / Modules">Course page / Modules</option>
-                    <option value="Assignments / Quizzes">Assignments / Quizzes</option>
-                    <option value="Grades">Grades</option>
-                    <option value="Calendar / Inbox">Calendar / Inbox</option>
-                    <option value="Settings / Customize">Settings / Customize</option>
-                    <option value="Let's study sounds / Warm light">Let's study sounds / Warm light</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </label>
-
-                <label class="fb-field">
-                  <span class="fb-label">Extension version <span class="fb-opt">(optional)</span></span>
-                  <input class="fb-input" id="fb-version" type="text" placeholder="e.g. 4.0.0" maxlength="32">
-                </label>
-              </div>
-
-              <label class="fb-field">
-                <span class="fb-label">Short summary</span>
-                <input class="fb-input" id="fb-summary" type="text" placeholder="e.g. Right panel cuts off when sections are collapsed" maxlength="120" required>
-              </label>
-
-              <label class="fb-field">
-                <span class="fb-label">Details</span>
-                <textarea class="fb-input fb-textarea" id="fb-details" rows="5" placeholder="What happened, what you expected, or what you would like to see." required></textarea>
-              </label>
-
-              <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
-
-              <div class="fb-actions">
-                <button class="btn btn--primary" type="submit" data-fb-action="email">Send by email</button>
-                <button class="btn" type="button" id="fb-github">Open on GitHub</button>
-                <button class="btn btn--subtle" type="button" id="fb-copy">Copy text</button>
-              </div>
-            </form>
+            <div class="fb-embed-card">
+              <iframe
+                id="tally-frame"
+                class="fb-embed"
+                data-tally-base="https://tally.so/embed/bZxEAo?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+                loading="lazy"
+                width="100%"
+                height="620"
+                frameborder="0"
+                marginheight="0"
+                marginwidth="0"
+                title="StudyRoom Feedback &amp; Bug Report"></iframe>
+            </div>
           </div>
         </div>
       </section>
@@ -464,9 +423,9 @@
             </div>
 
             <div class="doc__row">
-              <h2 class="doc__label">5. Optional coffee link</h2>
+              <h2 class="doc__label">5. Optional links &amp; website feedback</h2>
               <div class="doc__body">
-                <p>The Info dialog includes an optional "Buy me a coffee" link that opens an external website in a new tab under that site's own privacy policy. StudyRoom does not handle payments or see payment details.</p>
+                <p>The Info dialog includes an optional "Buy me a coffee" link and a link to this website's Feedback page. If you choose to submit a bug report or feedback through the embedded Tally form on this website, only the details you enter (and any screenshot or email you choose to attach) are saved in a private feedback log to fix bugs and improve StudyRoom. The extension itself never sends data automatically.</p>
               </div>
             </div>
 
