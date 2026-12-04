@@ -11,7 +11,7 @@
   <meta property="og:description" content="A calmer Canvas with 8 themes, local cover photos, ambient study sounds, and deadline reminders. No account needed, and no data is ever collected.">
   <meta property="og:image" content="assets/shots/dash-light.png">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script>
     (function () {
       try {
@@ -26,70 +26,125 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
-    <div class="wrap top__in">
-      <a class="brand" href="#/" aria-label="StudyRoom home">
-        <span class="brand__word">studyroom<span class="brand__dot">.</span></span>
-      </a>
+  <div class="shell">
+    <!-- ==================== NOTION-STYLE LEFT SIDEBAR ==================== -->
+    <aside class="rail" aria-label="Workspace navigation">
+      <div class="rail__top">
+        <a class="brand" href="#/" aria-label="StudyRoom home">
+          <span class="brand__mark" aria-hidden="true">sr<span class="brand__dot">.</span></span>
+          <span class="brand__word">studyroom<span class="brand__dot">.</span></span>
+        </a>
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme" title="Switch theme"></button>
+      </div>
 
-      <nav class="nav" aria-label="Primary">
-        <a class="nav__link" href="#/" data-route="home">Overview</a>
-        <a class="nav__link" href="#/privacy" data-route="privacy">Privacy</a>
-        <a class="nav__link" href="#/legal" data-route="legal">Legal</a>
+      <div class="rail__cta">
+        <a class="btn btn--primary btn--block" data-install href="#install">Add to Chrome</a>
+      </div>
+
+      <nav class="rail__nav" aria-label="Primary">
+        <div class="rail__group">
+          <p class="rail__label">Guide</p>
+          <a class="rail__link" href="#/" data-route="home">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1v-8.5z"/></svg>
+            <span>Overview</span>
+          </a>
+          <a class="rail__link" href="#/?s=palettes" data-jump="palettes">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>
+            <span>Themes &amp; covers</span>
+          </a>
+          <a class="rail__link" href="#/?s=tools" data-jump="tools">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0 2 1 2 1"/><path d="M2 16c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0 2 1 2 1"/></svg>
+            <span>Study tools</span>
+          </a>
+        </div>
+
+        <div class="rail__group">
+          <p class="rail__label">Info</p>
+          <a class="rail__link" href="#/privacy" data-route="privacy">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 2.5v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6l7-2.5z"/></svg>
+            <span>Privacy policy</span>
+          </a>
+          <a class="rail__link" href="#/legal" data-route="legal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>
+            <span>Legal &amp; attribution</span>
+          </a>
+        </div>
       </nav>
 
-      <div class="top__right">
-        <a class="fb-trigger nav__link" href="#/feedback" data-route="feedback">
+      <div class="rail__foot">
+        <p class="rail__blurb">Free and private, built by a student.</p>
+        <a class="rail__link" data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5v2.5M12 3.5v2.5"/></svg>
+          <span>Buy me a coffee</span>
+        </a>
+        <a class="rail__link fb-trigger" href="#/feedback" data-route="feedback">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
           <span>Give feedback</span>
           <span class="fb-trigger__dot" aria-hidden="true"></span>
         </a>
-        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch light or dark theme" title="Switch theme"></button>
-        <a class="btn btn--primary btn--sm" data-install href="#install">Add to Chrome</a>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main id="main">
-    <!-- ==================== OVERVIEW VIEW ==================== -->
-    <div class="view" data-view="home">
-
-      <!-- Masthead + Hero Carousel -->
-      <section class="hero" data-enter>
-        <div class="wrap">
-          <div class="hero__title-row">
-            <h1 class="hero__title">StudyRoom for Canvas</h1>
-            <span class="hero__tag">Free for Chrome</span>
+    <!-- ==================== RIGHT DOCUMENT WORKSPACE ==================== -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <a class="brand brand--mobile" href="#/" aria-label="StudyRoom home">
+            <span class="brand__word">studyroom<span class="brand__dot">.</span></span>
+          </a>
+          <div class="crumb" aria-label="Current page">
+            <span class="crumb__root">studyroom.</span>
+            <span class="crumb__sep" aria-hidden="true">/</span>
+            <span class="crumb__cur" id="crumb-cur">Overview</span>
           </div>
+        </div>
 
-          <div class="hero__meta" id="install">
-            <p class="hero__lead">A calmer workspace for Canvas LMS with tidy navigation, 8 themes, your own cover photos, ambient study sounds, and deadline reminders. No account needed, and no data is ever collected.</p>
+        <nav class="mobile-nav" aria-label="Mobile">
+          <a class="rail__link" href="#/" data-route="home">Overview</a>
+          <a class="rail__link" href="#/privacy" data-route="privacy">Privacy</a>
+          <a class="rail__link fb-trigger" href="#/feedback" data-route="feedback">
+            <span>Feedback</span>
+            <span class="fb-trigger__dot" aria-hidden="true"></span>
+          </a>
+        </nav>
+
+        <div class="topbar__right">
+          <button class="theme-btn theme-btn--mobile" id="theme-toggle-mobile" type="button" aria-label="Switch light or dark theme" title="Switch theme"></button>
+        </div>
+      </header>
+
+      <main id="main" class="page">
+        <!-- ==================== OVERVIEW VIEW ==================== -->
+        <div class="view" data-view="home">
+          <section class="hero" id="install" data-enter>
+            <p class="kicker">Chrome extension for Canvas LMS</p>
+            <h1 class="page-title">StudyRoom for Canvas</h1>
+            <p class="page-lead">A calm workspace for Canvas with tidy navigation, 8 light and dark themes, local course covers, ambient study sounds, and deadline reminders. No account needed, and no data is ever collected.</p>
+
             <div class="hero__actions">
               <a class="btn btn--primary" data-install href="#install">Add to Chrome</a>
-              <a class="btn" href="#/privacy">Privacy notes</a>
-              <a class="btn btn--subtle" data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
+              <a class="btn" href="#/feedback">Give feedback</a>
+              <a class="btn btn--subtle" href="#/privacy">Privacy policy</a>
             </div>
             <p class="hero__note" id="install-note">Works on instructure.com and self-hosted school Canvas sites. Turn it off anytime in one click.</p>
-          </div>
 
-          <div class="carousel" aria-roledescription="carousel" aria-label="StudyRoom screenshots">
-            <div class="carousel__controls">
-              <div class="carousel__meta">
-                <span class="carousel__count" id="carousel-count">1 / 5</span>
-                <span class="carousel__caption" id="carousel-caption">Dashboard (Light)</span>
+            <div class="carousel" aria-roledescription="carousel" aria-label="StudyRoom screenshots">
+              <div class="carousel__controls">
+                <div class="carousel__meta">
+                  <span class="carousel__count" id="carousel-count">1 / 5</span>
+                  <span class="carousel__caption" id="carousel-caption">Dashboard (Light)</span>
+                </div>
+                <div class="carousel__nav">
+                  <div class="carousel__dots" id="carousel-dots" aria-label="Choose slide"></div>
+                  <button class="carousel__btn" id="carousel-prev" type="button" aria-label="Previous screenshot">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <button class="carousel__btn" id="carousel-next" type="button" aria-label="Next screenshot">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                </div>
               </div>
-              <div class="carousel__nav">
-                <div class="carousel__dots" id="carousel-dots" aria-label="Choose slide"></div>
-                <button class="carousel__btn" id="carousel-prev" type="button" aria-label="Previous screenshot">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-                </button>
-                <button class="carousel__btn" id="carousel-next" type="button" aria-label="Next screenshot">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-                </button>
-              </div>
-            </div>
 
-            <div class="carousel__mat">
               <div class="carousel__viewport">
                 <div class="carousel__track" id="carousel-track">
                   <div class="carousel__slide">
@@ -120,239 +175,140 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <!-- Editorial 3-Column Overview + 3-Tile Matte Strip -->
-      <section class="sect">
-        <div class="wrap">
-          <div class="grid-3">
-            <div class="section-label">About</div>
-
-            <div class="col-block">
-              <h2>Built to keep Canvas quiet</h2>
-              <p>Canvas holds every syllabus, grade, and deadline, yet its default layout feels cramped and noisy. StudyRoom restyles Canvas right inside Chrome so courses, due dates, and tools stay clear without hiding native Canvas pages.</p>
-              <p>Turn the switch off in one click whenever you want regular Canvas back.</p>
-            </div>
-
-            <div class="col-block">
-              <h2>Private by design</h2>
-              <p>No account is needed, and no data is ever collected. Grades, classes, and activity stay on your computer and are never shared anywhere.</p>
-              <ul class="col-list">
-                <li>No server, no sign-in, no tracking, and no ads</li>
-                <li>Uploaded cover photos stay only in local Chrome storage</li>
-                <li>Works on instructure.com and custom school domains</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="strip">
-            <div class="strip__item">
-              <div class="strip__inner">
-                <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Light theme settings" aria-label="View light theme settings full screen">
-                  <img src="assets/shots/light-theme-0.png" alt="StudyRoom light theme settings panel">
-                </button>
+          <!-- About -->
+          <section class="block">
+            <h2 class="block__h">Why StudyRoom</h2>
+            <div class="two-col">
+              <div class="prose">
+                <h3>Built to keep Canvas quiet</h3>
+                <p>Canvas holds every syllabus, grade, and deadline, yet its default layout feels cramped and noisy. StudyRoom restyles Canvas right inside Chrome so courses, due dates, and tools stay clear without hiding native Canvas pages.</p>
+                <p>Switch StudyRoom off in one click whenever you want regular Canvas back.</p>
+              </div>
+              <div class="prose">
+                <h3>Private by design</h3>
+                <p>No account is needed, and no data is ever collected. Grades, classes, and activity stay on your computer and are never shared anywhere.</p>
+                <ul class="plain-list">
+                  <li>No server, no sign-in, no tracking, and no ads</li>
+                  <li>Uploaded cover photos stay only in local Chrome storage</li>
+                  <li>Works on instructure.com and custom school domains</li>
+                </ul>
               </div>
             </div>
-            <div class="strip__item">
-              <div class="strip__inner">
-                <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Covers and stickers" aria-label="View covers and stickers full screen">
-                  <img src="assets/shots/customize-stickers.png" alt="StudyRoom cover art and multi-select stickers">
-                </button>
-              </div>
-            </div>
-            <div class="strip__item">
-              <div class="strip__inner">
-                <button class="zoomable zoomable--fill" type="button" data-zoom data-label="Classes settings" aria-label="View classes settings full screen">
-                  <img src="assets/shots/dark-classes-0.png" alt="StudyRoom classes and schedule settings">
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <!-- Miniature Canvas Theme Swatches -->
-      <section class="sect">
-        <div class="wrap">
-          <div class="grid-3">
-            <div class="section-label">Palettes</div>
+          <!-- Themes & Covers -->
+          <section class="block" id="palettes">
+            <h2 class="block__h">Themes &amp; covers</h2>
+            <p class="block__sub">Choose from 8 warm light and dark themes, pair them with custom accents, adjust reading size or OpenDyslexic font, and add local cover photos or mix-and-match stickers to your course cards.</p>
 
-            <div class="swatches-wrap">
-              <p class="swatches-intro">Choose from 8 warm light and dark themes, pair them with Modern or Solid accents, and adjust reading text size, line spacing, or OpenDyslexic font.</p>
-              <div class="swatches">
-                <div class="swatch swatch--paper">
-                  <div class="swatch__preview" aria-hidden="true">
-                    <div class="swatch__rail"><i></i><i></i><i></i></div>
-                    <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
-                  </div>
-                  <div class="swatch__meta">
-                    <span class="swatch__name">Warm Paper</span>
-                    <span class="swatch__hex">#F6F3ED</span>
-                  </div>
+            <div class="swatches">
+              <div class="swatch swatch--paper">
+                <div class="swatch__preview" aria-hidden="true">
+                  <div class="swatch__rail"><i></i><i></i><i></i></div>
+                  <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
                 </div>
-
-                <div class="swatch swatch--sage">
-                  <div class="swatch__preview" aria-hidden="true">
-                    <div class="swatch__rail"><i></i><i></i><i></i></div>
-                    <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
-                  </div>
-                  <div class="swatch__meta">
-                    <span class="swatch__name">Sage</span>
-                    <span class="swatch__hex">#EDF3ED</span>
-                  </div>
-                </div>
-
-                <div class="swatch swatch--blossom">
-                  <div class="swatch__preview" aria-hidden="true">
-                    <div class="swatch__rail"><i></i><i></i><i></i></div>
-                    <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
-                  </div>
-                  <div class="swatch__meta">
-                    <span class="swatch__name">Blossom</span>
-                    <span class="swatch__hex">#F8EFF2</span>
-                  </div>
-                </div>
-
-                <div class="swatch swatch--cozy">
-                  <div class="swatch__preview" aria-hidden="true">
-                    <div class="swatch__rail"><i></i><i></i><i></i></div>
-                    <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
-                  </div>
-                  <div class="swatch__meta">
-                    <span class="swatch__name">Cozy Dark</span>
-                    <span class="swatch__hex">#181614</span>
-                  </div>
+                <div class="swatch__meta">
+                  <span class="swatch__name">Warm Paper</span>
+                  <span class="swatch__hex">#F6F3ED</span>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- Showcase + Right-Column Numerals + Clean White Split Callout -->
-      <section class="sect">
-        <div class="wrap concept">
-          <div class="concept__head">
-            <h2 class="concept__title">Everything you need for a calmer semester in one workspace</h2>
-            <p class="concept__sub">See work due in 24 hours or this week beside Canvas To Do, personalize every course card with your own photos or stickers, and blur grades in one click when studying in public.</p>
-          </div>
+              <div class="swatch swatch--sage">
+                <div class="swatch__preview" aria-hidden="true">
+                  <div class="swatch__rail"><i></i><i></i><i></i></div>
+                  <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
+                </div>
+                <div class="swatch__meta">
+                  <span class="swatch__name">Sage</span>
+                  <span class="swatch__hex">#EDF3ED</span>
+                </div>
+              </div>
 
-          <div class="concept__body">
-            <div class="concept__media">
-              <div class="concept__media-inner">
-                <button class="zoomable" type="button" data-zoom data-label="Dashboard (Dark)" aria-label="View Dark Dashboard full screen">
-                  <img src="assets/shots/dash-dark.png" alt="StudyRoom dark dashboard showing Up Next deadlines and courses">
-                </button>
+              <div class="swatch swatch--blossom">
+                <div class="swatch__preview" aria-hidden="true">
+                  <div class="swatch__rail"><i></i><i></i><i></i></div>
+                  <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
+                </div>
+                <div class="swatch__meta">
+                  <span class="swatch__name">Blossom</span>
+                  <span class="swatch__hex">#F8EFF2</span>
+                </div>
+              </div>
+
+              <div class="swatch swatch--cozy">
+                <div class="swatch__preview" aria-hidden="true">
+                  <div class="swatch__rail"><i></i><i></i><i></i></div>
+                  <div class="swatch__cards"><span class="swatch__card swatch__card--wide"></span><span class="swatch__card"></span><span class="swatch__card"></span></div>
+                </div>
+                <div class="swatch__meta">
+                  <span class="swatch__name">Cozy Dark</span>
+                  <span class="swatch__hex">#181614</span>
+                </div>
               </div>
             </div>
 
             <div class="facts">
-              <div class="fact">
-                <span class="fact__num">8</span>
-                <span class="fact__label">Light and dark palettes with custom accents</span>
-              </div>
-              <div class="fact">
-                <span class="fact__num">13</span>
-                <span class="fact__label">Built-in ambient study sounds generated locally</span>
-              </div>
-              <div class="fact">
-                <span class="fact__num">12</span>
-                <span class="fact__label">Mix-and-match original cover sticker sets</span>
-              </div>
-              <div class="fact">
-                <span class="fact__num">0</span>
-                <span class="fact__label">Accounts, trackers, or data ever collected</span>
-              </div>
+              <div class="fact"><span class="fact__num">8</span><span class="fact__label">Light and dark themes</span></div>
+              <div class="fact"><span class="fact__num">13</span><span class="fact__label">Local ambient study sounds</span></div>
+              <div class="fact"><span class="fact__num">12</span><span class="fact__label">Original sticker sets</span></div>
+              <div class="fact"><span class="fact__num">0</span><span class="fact__label">Trackers or accounts</span></div>
             </div>
-          </div>
+          </section>
 
-          <div class="split-card">
-            <div class="split-card__col">
-              <h3>Your own cover photos, kept local</h3>
-              <p>Upload or drop pictures from your computer onto any course card, or mix several sticker sets across your dashboard. Uploaded pictures never leave your browser.</p>
-            </div>
-            <div class="split-card__col">
-              <h3>Reversible in a single click</h3>
-              <p>StudyRoom only adds a calm layer on top of Canvas. Official Canvas assignments, links, and grades remain intact, and switching StudyRoom off restores default Canvas right away.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Study Tools Asymmetric Gallery -->
-      <section class="sect">
-        <div class="wrap">
-          <div class="grid-3">
-            <div class="section-label">Study tools</div>
-
-            <div class="gallery">
-              <article class="card-clean">
-                <div class="card-clean__mat">
-                  <div class="card-clean__frame">
-                    <button class="zoomable zoomable--dark" type="button" data-zoom data-label="Let's study sounds and warm light" aria-label="View Let's study player full screen">
-                      <img src="assets/shots/focus-running.png" alt="StudyRoom Let's study ambient sound player and warm light">
-                    </button>
-                  </div>
+          <!-- Study Tools -->
+          <section class="block" id="tools">
+            <h2 class="block__h">Study tools</h2>
+            <div class="two-col two-col--media">
+              <article class="tool-card">
+                <div class="tool-card__frame">
+                  <button class="zoomable zoomable--dark" type="button" data-zoom data-label="Let's study sounds and warm light" aria-label="View Let's study player full screen">
+                    <img src="assets/shots/focus-running.png" alt="StudyRoom Let's study ambient sound player and warm light">
+                  </button>
                 </div>
-                <div class="card-clean__text">
-                  <h3>Let’s study sounds and warm light</h3>
-                  <p>Play Rain, Coffee shop, Lo-fi study, Ocean waves, Fireplace, or colored noise generated right inside Chrome. Audio stays on as you switch Canvas pages and stops cleanly when you close the browser.</p>
-                </div>
+                <h3>Let’s study sounds and warm light</h3>
+                <p>Play Rain, Coffee shop, Lo-fi study, Ocean waves, Fireplace, or colored noise generated right inside Chrome. Audio stays on across Canvas pages and stops cleanly when you close the browser.</p>
               </article>
 
-              <article class="card-clean">
-                <div class="card-clean__mat">
-                  <div class="card-clean__frame">
-                    <button class="zoomable" type="button" data-zoom data-label="Schedule and desktop reminders" aria-label="View Schedule and reminders full screen">
-                      <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule, personal dates, and desktop reminders">
-                    </button>
-                  </div>
+              <article class="tool-card">
+                <div class="tool-card__frame">
+                  <button class="zoomable" type="button" data-zoom data-label="Classes, dates, and reminders" aria-label="View Schedule and reminders full screen">
+                    <img src="assets/shots/dark-schedule-0.png" alt="StudyRoom Schedule, personal dates, and desktop reminders">
+                  </button>
                 </div>
-                <div class="card-clean__text">
-                  <h3>Weekly classes, personal dates, and alerts</h3>
-                  <p>Pin priority courses, paste syllabus dates alongside Canvas deadlines, turn on optional 24-hour and 2-hour desktop alerts, or use Crunch mode to focus on a single class.</p>
-                </div>
+                <h3>Classes, personal dates, and alerts</h3>
+                <p>Pin priority courses, add weekly class times, paste syllabus dates alongside Canvas deadlines, turn on optional 24-hour and 2-hour desktop alerts, or blur grades when studying in public.</p>
               </article>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <!-- Closing Archival Midnight CTA -->
-      <section class="sect">
-        <div class="wrap">
-          <div class="closing">
-            <div class="closing__copy">
-              <h2>Make Canvas feel calmer today</h2>
-              <p>I built StudyRoom on my own to keep Canvas easier to use, with no paywalls or ads. Try it in Chrome or buy me a coffee if it helps with your semester.</p>
+          <!-- Quiet Callout -->
+          <section class="block block--last">
+            <div class="callout">
+              <div class="callout__copy">
+                <h2>Make Canvas feel calmer today</h2>
+                <p>I built StudyRoom on my own to keep Canvas easier to use, with no paywalls or ads. Try it in Chrome or send feedback if something looks off on your school's Canvas.</p>
+              </div>
+              <div class="callout__btns">
+                <a class="btn btn--primary" data-install href="#install">Add to Chrome</a>
+                <a class="btn" href="#/feedback">Give feedback</a>
+              </div>
             </div>
-            <div class="closing__btns">
-              <a class="btn btn--light-solid" data-install href="#install">Add to Chrome</a>
-              <a class="btn btn--light" data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
-            </div>
-          </div>
+          </section>
         </div>
-      </section>
-    </div>
 
-    <!-- ==================== FEEDBACK VIEW ==================== -->
-    <div class="view" data-view="feedback" hidden>
-      <section class="doc">
-        <div class="wrap">
-          <div class="doc__head">
-            <a class="doc__back" href="#/">&larr; Back to StudyRoom</a>
-            <h1>Feedback &amp; Bug Reports</h1>
-            <p class="doc__meta">Report a layout issue on Canvas, suggest a feature, or ask a question.</p>
-          </div>
+        <!-- ==================== FEEDBACK VIEW ==================== -->
+        <div class="view" data-view="feedback" hidden>
+          <section class="doc">
+            <div class="doc__head">
+              <h1>Feedback &amp; Bug Reports</h1>
+              <p class="doc__meta">Report a layout issue on Canvas, suggest a feature, or ask a question.</p>
+            </div>
 
-          <div class="fb-layout">
-            <div class="fb-aside">
-              <h2>Before you send</h2>
-              <p>No Canvas data, grades, or account details are attached automatically. Only what you enter in this form is sent.</p>
-              <p>If something looks misaligned on a specific Canvas page, picking the page and attaching a screenshot helps me reproduce it quickly. Please blur any grades or personal info.</p>
-              <p class="fb-aside__alt">Form not loading? <a id="fb-direct-link" href="https://tally.so/r/bZxEAo" target="_blank" rel="noopener noreferrer">Open it directly on Tally</a> or email <a href="mailto:manahari.dahal1@gmail.com">manahari.dahal1@gmail.com</a>.</p>
+            <div class="fb-note">
+              <p>No Canvas data, grades, or account details are attached automatically. Only what you enter below is sent. If something looks misaligned on a specific page, attaching a screenshot (with grades blurred) helps me fix it quickly.</p>
+              <p class="fb-note__alt">Form not loading? <a id="fb-direct-link" href="https://tally.so/r/bZxEAo" target="_blank" rel="noopener noreferrer">Open it directly on Tally</a> or email <a href="mailto:manahari.dahal1@gmail.com">manahari.dahal1@gmail.com</a>.</p>
             </div>
 
             <div class="fb-embed-card">
@@ -369,159 +325,157 @@
                 marginwidth="0"
                 title="StudyRoom Feedback &amp; Bug Report"></iframe>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
-    </div>
 
-    <!-- ==================== PRIVACY VIEW ==================== -->
-    <div class="view" data-view="privacy" hidden>
-      <section class="doc">
-        <div class="wrap">
-          <div class="doc__head">
-            <a class="doc__back" href="#/">&larr; Back to StudyRoom</a>
-            <h1>Privacy Policy</h1>
-            <p class="doc__meta">Last updated December 2, 2026</p>
-          </div>
-
-          <div class="doc__rows">
-            <div class="doc__row">
-              <h2 class="doc__label">Summary</h2>
-              <div class="doc__body">
-                <p>No account is needed, and no data is ever collected. Grades, classes, and activity stay on your computer and are never shared anywhere. There is no server, no sign-in, no tracking, and no ads.</p>
-              </div>
+        <!-- ==================== PRIVACY VIEW ==================== -->
+        <div class="view" data-view="privacy" hidden>
+          <section class="doc">
+            <div class="doc__head">
+              <h1>Privacy Policy</h1>
+              <p class="doc__meta">Last updated December 3, 2026</p>
             </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">1. External servers</h2>
-              <div class="doc__body">
-                <p>None. Personal information, Canvas grades, coursework, browsing history, and usage data are never collected, sold, rented, or sent to any server or third party.</p>
+            <div class="doc__rows">
+              <div class="doc__row">
+                <h2 class="doc__label">Summary</h2>
+                <div class="doc__body">
+                  <p>No account is needed, and no data is ever collected. Grades, classes, and activity stay on your computer and are never shared anywhere. There is no server, no sign-in, no tracking, and no ads.</p>
+                </div>
               </div>
-            </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">2. Data read in browser</h2>
-              <div class="doc__body">
-                <p>To restyle Canvas and show upcoming deadlines, StudyRoom reads information strictly inside your browser while you visit Canvas (<code>*.instructure.com</code> or a custom Canvas domain you turn on yourself). It uses your existing signed-in session to read active courses, planner items, and due dates for the Up Next panel, calendar dots, reminder banner, and desktop alerts. None of this leaves your computer.</p>
+              <div class="doc__row">
+                <h2 class="doc__label">1. External servers</h2>
+                <div class="doc__body">
+                  <p>None. Personal information, Canvas grades, coursework, browsing history, and usage data are never collected, sold, rented, or sent to any server or third party.</p>
+                </div>
               </div>
-            </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">3. Data saved in Chrome</h2>
-              <div class="doc__body">
-                <ul>
-                  <li><strong>Local storage (<code>chrome.storage.local</code>):</strong> Saves settings, course nicknames, pinned courses, cover pictures you upload, personal due dates, class times, dismissed reminders, and cached course and deadline data. Uploaded pictures, personal dates, and class times stay only on this computer.</li>
-                  <li><strong>Chrome Sync (<code>chrome.storage.sync</code>):</strong> Syncs lightweight visual settings (theme, accent color, font, reading size and spacing, sticker choice, ambient sound choice, volume, warm light level, and non-image saved theme presets) across browsers signed into your Chrome profile, handled by Google Chrome.</li>
-                </ul>
+              <div class="doc__row">
+                <h2 class="doc__label">2. Data read in browser</h2>
+                <div class="doc__body">
+                  <p>To restyle Canvas and show upcoming deadlines, StudyRoom reads information strictly inside your browser while you visit Canvas (<code>*.instructure.com</code> or a custom Canvas domain you turn on yourself). It uses your existing signed-in session to read active courses, planner items, and due dates for the Up Next panel, calendar dots, reminder banner, and desktop alerts. None of this leaves your computer.</p>
+                </div>
               </div>
-            </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">4. Optional stock photos</h2>
-              <div class="doc__body">
-                <p>If you choose an optional stock photo cover pack inside Customize, StudyRoom downloads the chosen photo once from Lorem Picsum (<code>picsum.photos</code>, Unsplash License) with no cookies and no referrer header, resizes it, and caches it locally. Built-in covers, uploaded pictures, stickers, and all 13 ambient sounds work locally with no external requests.</p>
+              <div class="doc__row">
+                <h2 class="doc__label">3. Data saved in Chrome</h2>
+                <div class="doc__body">
+                  <ul>
+                    <li><strong>Local storage (<code>chrome.storage.local</code>):</strong> Saves settings, course nicknames, pinned courses, cover pictures you upload, personal due dates, class times, dismissed reminders, and cached course and deadline data. Uploaded pictures, personal dates, and class times stay only on this computer.</li>
+                    <li><strong>Chrome Sync (<code>chrome.storage.sync</code>):</strong> Syncs lightweight visual settings (theme, accent color, font, reading size and spacing, sticker choice, ambient sound choice, volume, warm light level, and non-image saved theme presets) across browsers signed into your Chrome profile, handled by Google Chrome.</li>
+                  </ul>
+                </div>
               </div>
-            </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">5. Optional links &amp; website feedback</h2>
-              <div class="doc__body">
-                <p>The Info dialog includes an optional "Buy me a coffee" link and a link to this website's Feedback page. If you choose to submit a bug report or feedback through the embedded Tally form on this website, only the details you enter (and any screenshot or email you choose to attach) are saved in a private feedback log to fix bugs and improve StudyRoom. The extension itself never sends data automatically.</p>
+              <div class="doc__row">
+                <h2 class="doc__label">4. Optional stock photos</h2>
+                <div class="doc__body">
+                  <p>If you choose an optional stock photo cover pack inside Customize, StudyRoom downloads the chosen photo once from Lorem Picsum (<code>picsum.photos</code>, Unsplash License) with no cookies and no referrer header, resizes it, and caches it locally. Built-in covers, uploaded pictures, stickers, and all 13 ambient sounds work locally with no external requests.</p>
+                </div>
               </div>
-            </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">6. Deleting your data</h2>
-              <div class="doc__body">
-                <ul>
-                  <li>Turning StudyRoom OFF removes all StudyRoom styling and panels from Canvas right away.</li>
-                  <li>Uninstalling StudyRoom from <code>chrome://extensions</code> deletes all local extension storage. Chrome Sync data can also be cleared in Chrome settings.</li>
-                </ul>
+              <div class="doc__row">
+                <h2 class="doc__label">5. Optional links &amp; website feedback</h2>
+                <div class="doc__body">
+                  <p>The Info dialog includes an optional "Buy me a coffee" link and a link to this website's Feedback page. If you choose to submit a bug report or feedback through the embedded Tally form on this website, only the details you enter (and any screenshot or email you choose to attach) are saved in a private feedback log to fix bugs and improve StudyRoom. The extension itself never sends data automatically.</p>
+                </div>
               </div>
-            </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">7. Contact</h2>
-              <div class="doc__body">
-                <p>Questions about this privacy policy or StudyRoom for Canvas? Email <a href="mailto:manahari.dahal1@gmail.com">manahari.dahal1@gmail.com</a>.</p>
+              <div class="doc__row">
+                <h2 class="doc__label">6. Deleting your data</h2>
+                <div class="doc__body">
+                  <ul>
+                    <li>Turning StudyRoom OFF removes all StudyRoom styling and panels from Canvas right away.</li>
+                    <li>Uninstalling StudyRoom from <code>chrome://extensions</code> deletes all local extension storage. Chrome Sync data can also be cleared in Chrome settings.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="doc__row">
+                <h2 class="doc__label">7. Contact</h2>
+                <div class="doc__body">
+                  <p>Questions about this privacy policy or StudyRoom for Canvas? Email <a href="mailto:manahari.dahal1@gmail.com">manahari.dahal1@gmail.com</a>.</p>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
-    </div>
 
-    <!-- ==================== LEGAL VIEW ==================== -->
-    <div class="view" data-view="legal" hidden>
-      <section class="doc">
-        <div class="wrap">
-          <div class="doc__head">
-            <a class="doc__back" href="#/">&larr; Back to StudyRoom</a>
-            <h1>Legal Notice &amp; Attribution</h1>
-            <p class="doc__meta">Last updated December 2, 2026</p>
-          </div>
-
-          <div class="doc__rows">
-            <div class="doc__row">
-              <h2 class="doc__label">1. Disclaimer &amp; Trademarks</h2>
-              <div class="doc__body">
-                <p>I built StudyRoom for Canvas on my own. It is not affiliated with, endorsed by, sponsored by, or connected with Instructure, Inc. (the maker of Canvas LMS) or with any school, college, or university.</p>
-                <p>"Canvas" and "Canvas LMS" are registered trademarks of Instructure, Inc. Theme names and color palettes (such as Campus Blue or Blossom) are general presets and do not represent any school or institution.</p>
-              </div>
+        <!-- ==================== LEGAL VIEW ==================== -->
+        <div class="view" data-view="legal" hidden>
+          <section class="doc">
+            <div class="doc__head">
+              <h1>Legal Notice &amp; Attribution</h1>
+              <p class="doc__meta">Last updated December 3, 2026</p>
             </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">2. Terms &amp; No Warranty</h2>
-              <div class="doc__body">
-                <p>StudyRoom is shared "as is" and "as available," with no warranty of any kind, express or implied.</p>
-                <ul>
-                  <li><strong>Official Canvas data comes first:</strong> Canvas LMS can change its page structure or API behavior at any time. Always double-check official deadlines, assignment instructions, announcements, submissions, and grades directly in Canvas.</li>
-                  <li><strong>Reversible restyling:</strong> Switching StudyRoom OFF restores regular Canvas right away.</li>
-                  <li><strong>Limitation of liability:</strong> To the maximum extent allowed by law, I am not liable for any missed deadlines, grade misunderstandings, data loss, or other damages from using or being unable to use this extension.</li>
-                </ul>
+            <div class="doc__rows">
+              <div class="doc__row">
+                <h2 class="doc__label">1. Disclaimer &amp; Trademarks</h2>
+                <div class="doc__body">
+                  <p>I built StudyRoom for Canvas on my own. It is not affiliated with, endorsed by, sponsored by, or connected with Instructure, Inc. (the maker of Canvas LMS) or with any school, college, or university.</p>
+                  <p>"Canvas" and "Canvas LMS" are registered trademarks of Instructure, Inc. Theme names and color palettes (such as Campus Blue or Blossom) are general presets and do not represent any school or institution.</p>
+                </div>
               </div>
-            </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">3. Free to Use</h2>
-              <div class="doc__body">
-                <p>StudyRoom is free to install and use with no paywalls, subscriptions, or ads. Any "Buy me a coffee" link is completely optional and does not unlock extra features or create a service contract.</p>
+              <div class="doc__row">
+                <h2 class="doc__label">2. Terms &amp; No Warranty</h2>
+                <div class="doc__body">
+                  <p>StudyRoom is shared "as is" and "as available," with no warranty of any kind, express or implied.</p>
+                  <ul>
+                    <li><strong>Official Canvas data comes first:</strong> Canvas LMS can change its page structure or API behavior at any time. Always double-check official deadlines, assignment instructions, announcements, submissions, and grades directly in Canvas.</li>
+                    <li><strong>Reversible restyling:</strong> Switching StudyRoom OFF restores regular Canvas right away.</li>
+                    <li><strong>Limitation of liability:</strong> To the maximum extent allowed by law, I am not liable for any missed deadlines, grade misunderstandings, data loss, or other damages from using or being unable to use this extension.</li>
+                  </ul>
+                </div>
               </div>
-            </div>
 
-            <div class="doc__row">
-              <h2 class="doc__label">4. Licenses &amp; Attribution</h2>
-              <div class="doc__body">
-                <ul>
-                  <li><strong>Fonts:</strong> Geist (SIL Open Font License 1.1), Instrument Serif (SIL Open Font License 1.1), Newsreader (SIL Open Font License 1.1), and OpenDyslexic (SIL Open Font License 1.1).</li>
-                  <li><strong>Optional stock cover photos:</strong> Loaded from Lorem Picsum (<code>picsum.photos</code>) under the Unsplash License only when selected.</li>
-                  <li><strong>Ambient study sounds:</strong> All 13 soundscapes are generated locally in real time using the browser's Web Audio API.</li>
-                </ul>
+              <div class="doc__row">
+                <h2 class="doc__label">3. Open-Source Fonts &amp; Media</h2>
+                <div class="doc__body">
+                  <ul>
+                    <li><strong>Geist</strong> by Vercel (SIL Open Font License 1.1)</li>
+                    <li><strong>Instrument Serif</strong> by Rodrigo Fuenzalida (SIL Open Font License 1.1)</li>
+                    <li><strong>Newsreader</strong> by Production Type (SIL Open Font License 1.1)</li>
+                    <li><strong>OpenDyslexic</strong> by Abbie Gonzalez (SIL Open Font License 1.1)</li>
+                    <li><strong>Optional stock cover photos:</strong> Provided by Lorem Picsum (<code>picsum.photos</code>) under the Unsplash License when explicitly selected by the user.</li>
+                    <li><strong>Ambient sounds &amp; sticker illustrations:</strong> Original Web Audio synthesizers and original vector artwork bundled inside the extension.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="doc__row">
+                <h2 class="doc__label">4. Contact</h2>
+                <div class="doc__body">
+                  <p>For questions, accessibility feedback, or takedown requests, email <a href="mailto:manahari.dahal1@gmail.com">manahari.dahal1@gmail.com</a>.</p>
+                </div>
               </div>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
-    </div>
-  </main>
 
-  <footer class="foot">
-    <div class="wrap foot__in">
-      <p class="foot__legal">I made StudyRoom on my own. Not affiliated with, endorsed by, or supported by Instructure, Inc. (Canvas LMS) or any school.</p>
-      <div class="foot__links">
-        <a href="#/feedback">Feedback &amp; Bugs</a>
-        <a href="#/privacy">Privacy Policy</a>
-        <a href="#/legal">Legal &amp; Attribution</a>
-        <a data-coffee href="https://buymeacoffee.com/" target="_blank" rel="noopener noreferrer">Buy me a coffee</a>
-        <a href="mailto:manahari.dahal1@gmail.com">Contact</a>
-      </div>
+        <footer class="foot">
+          <p class="foot__legal">I made StudyRoom on my own. Not affiliated with, endorsed by, or supported by Instructure, Inc. (Canvas LMS) or any school.</p>
+          <div class="foot__links">
+            <a href="#/feedback">Feedback</a>
+            <a href="#/privacy">Privacy</a>
+            <a href="#/legal">Legal</a>
+            <a href="mailto:manahari.dahal1@gmail.com">Contact</a>
+          </div>
+        </footer>
+      </main>
     </div>
-  </footer>
+  </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <!-- Fullscreen Lightbox Viewer -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full screen preview" hidden>
     <div class="lightbox__top">
       <span class="lightbox__title" id="lightbox-title"></span>
-      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close viewer">Close &times;</button>
+      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close preview">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span>Close</span>
+      </button>
     </div>
     <div class="lightbox__stage">
       <button class="lightbox__arrow" id="lightbox-prev" type="button" aria-label="Previous image">
@@ -537,6 +491,6 @@
     <div class="lightbox__foot" id="lightbox-count"></div>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

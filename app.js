@@ -156,19 +156,19 @@
     }
   });
 
-  // Theme Toggle (defaults to airy light stone; syncs carousel to dark/light dashboard if on slide 0 or 1)
-  const themeBtn = document.getElementById('theme-toggle');
+  // Theme Toggle (syncs both desktop sidebar and mobile topbar toggles)
+  const themeBtns = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')].filter(Boolean);
   function paintTheme() {
     const dark = document.documentElement.dataset.theme === 'dark';
-    if (themeBtn) {
-      themeBtn.innerHTML = dark ? SUN_SVG : MOON_SVG;
-      themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    for (const b of themeBtns) {
+      b.innerHTML = dark ? SUN_SVG : MOON_SVG;
+      b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     }
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', dark ? '#191919' : '#ffffff');
   }
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
+  for (const b of themeBtns) {
+    b.addEventListener('click', () => {
       const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('sr-theme', next); } catch {}
@@ -179,17 +179,24 @@
   paintTheme();
   goTo(document.documentElement.dataset.theme === 'dark' ? 1 : 0);
 
-  // Hash SPA Router (#/, #/feedback, #/privacy, #/legal)
+  // Hash SPA Router (#/, #/?s=palettes, #/feedback, #/privacy, #/legal)
   const views = [...document.querySelectorAll('.view[data-view]')];
-  const navLinks = [...document.querySelectorAll('.nav__link[data-route]')];
+  const navLinks = [...document.querySelectorAll('[data-route]')];
+  const crumbCur = document.getElementById('crumb-cur');
   const TITLES = {
     home: 'StudyRoom for Canvas | A calmer Canvas for every semester',
     feedback: 'Feedback & Bug Reports | StudyRoom for Canvas',
     privacy: 'Privacy Policy | StudyRoom for Canvas',
     legal: 'Legal Notice & Attribution | StudyRoom for Canvas',
   };
+  const CRUMBS = {
+    home: 'Overview',
+    feedback: 'Feedback & Bug Reports',
+    privacy: 'Privacy Policy',
+    legal: 'Legal Notice',
+  };
 
-  // Embedded Tally Feedback Form (lazy-mounted only when visiting #/feedback)
+  // Embedded Tally Feedback Form (lazy-loads auto-resize script only on #/feedback)
   let tallyLoaded = false;
   function mountTally(queryPart) {
     const frame = document.getElementById('tally-frame');
@@ -205,23 +212,17 @@
     const changed = frame.getAttribute('data-tally-src') !== nextUrl;
     if (changed) {
       frame.setAttribute('data-tally-src', nextUrl);
-      if (frame.getAttribute('src')) frame.src = nextUrl;
+      frame.src = nextUrl;
     }
     if (!tallyLoaded) {
       tallyLoaded = true;
       const s = document.createElement('script');
       s.src = 'https://tally.so/widgets/embed.js';
       s.async = true;
-      s.onload = () => {
-        if (typeof window.Tally !== 'undefined') window.Tally.loadEmbeds();
-        else if (!frame.getAttribute('src')) frame.src = nextUrl;
-      };
-      s.onerror = () => { if (!frame.getAttribute('src')) frame.src = nextUrl; };
+      s.onload = () => { if (typeof window.Tally !== 'undefined') window.Tally.loadEmbeds(); };
       document.body.appendChild(s);
     } else if (typeof window.Tally !== 'undefined') {
       window.Tally.loadEmbeds();
-    } else if (!frame.getAttribute('src')) {
-      frame.src = nextUrl;
     }
   }
 
@@ -236,8 +237,13 @@
       else a.removeAttribute('aria-current');
     });
     document.title = TITLES[target];
+    if (crumbCur) crumbCur.textContent = CRUMBS[target];
     if (target === 'feedback') mountTally(queryPart);
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const qs = new URLSearchParams(queryPart);
+    const sect = target === 'home' ? qs.get('s') : '';
+    const sectEl = sect ? document.getElementById(sect) : null;
+    if (sectEl) sectEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   }
   addEventListener('hashchange', route);
   route();
