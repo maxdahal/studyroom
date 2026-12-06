@@ -25,6 +25,7 @@
           installNote.textContent = 'Chrome Web Store listing coming soon. Works on instructure.com and self-hosted school Canvas sites.';
           installNote.style.color = 'var(--ink)';
         }
+        requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
       });
     }
   }
@@ -165,7 +166,7 @@
       b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#18120c' : '#fff8f4');
+    if (meta) meta.setAttribute('content', dark ? '#1c1c1e' : '#ffffff');
   }
   for (const b of themeBtns) {
     b.addEventListener('click', () => {
@@ -182,6 +183,7 @@
   // Hash SPA Router (#/, #/?s=palettes, #/feedback, #/privacy, #/legal)
   const views = [...document.querySelectorAll('.view[data-view]')];
   const navLinks = [...document.querySelectorAll('[data-route]')];
+  const jumpLinks = [...document.querySelectorAll('[data-jump]')];
   const crumbCur = document.getElementById('crumb-cur');
   const TITLES = {
     home: 'StudyRoom for Canvas | A calmer Canvas for every semester',
@@ -191,6 +193,8 @@
   };
   const CRUMBS = {
     home: 'Overview',
+    palettes: 'Themes & covers',
+    tools: 'Study tools',
     feedback: 'Feedback & Bug Reports',
     privacy: 'Privacy Policy',
     legal: 'Legal Notice',
@@ -226,25 +230,126 @@
     }
   }
 
-  function route() {
+  let currentView = '';
+  let currentSect = '';
+  let scrollLockUntil = 0;
+  const homeSections = ['palettes', 'tools']
+    .map((id) => ({ id, el: document.getElementById(id) }))
+    .filter((s) => s.el);
+
+  function lockScrollSpy(ms = 750) {
+    scrollLockUntil = Date.now() + ms;
+  }
+
+  function unlockScrollSpy() {
+    scrollLockUntil = 0;
+  }
+
+  function scrollToSection(sect, smooth = true) {
+    const sectEl = sect ? document.getElementById(sect) : null;
+    if (smooth) lockScrollSpy(750);
+    else unlockScrollSpy();
+    if (sectEl) {
+      requestAnimationFrame(() => {
+        sectEl.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'instant' });
+    }
+  }
+
+  function setActiveNav(target, sect) {
+    const hasJump = target === 'home' && Boolean(sect && jumpLinks.some((a) => a.dataset.jump === sect));
+    currentSect = hasJump ? sect : '';
+    navLinks.forEach((a) => {
+      if (!hasJump && a.dataset.route === target) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    jumpLinks.forEach((a) => {
+      if (hasJump && a.dataset.jump === sect) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (crumbCur) crumbCur.textContent = (hasJump && CRUMBS[sect]) || CRUMBS[target];
+  }
+
+  function syncNavOnScroll() {
+    if (currentView !== 'home' || !homeSections.length) return;
+    if (Date.now() < scrollLockUntil) return;
+
+    let nextSect = '';
+    const y = window.scrollY;
+    const atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 24;
+
+    if (atBottom && y > 40) {
+      nextSect = homeSections[homeSections.length - 1].id;
+    } else if (y > 40) {
+      const triggerY = Math.min(200, Math.max(96, window.innerHeight * 0.25));
+      for (const s of homeSections) {
+        if (s.el.getBoundingClientRect().top <= triggerY) nextSect = s.id;
+      }
+    }
+
+    if (nextSect !== currentSect) setActiveNav('home', nextSect);
+  }
+
+  let scrollRaf = 0;
+  function onScroll() {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = 0;
+      syncNavOnScroll();
+    });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  addEventListener('scrollend', () => {
+    if (scrollLockUntil) {
+      unlockScrollSpy();
+      syncNavOnScroll();
+    }
+  }, { passive: true });
+  addEventListener('wheel', unlockScrollSpy, { passive: true });
+  addEventListener('touchstart', unlockScrollSpy, { passive: true });
+
+  function route(isInitial = false) {
     const hash = location.hash || '#/';
     const [pathPart, queryPart = ''] = hash.replace(/^#\/?/, '').split('?');
     const raw = pathPart.toLowerCase();
     const target = raw === 'privacy' ? 'privacy' : raw === 'legal' ? 'legal' : raw === 'feedback' ? 'feedback' : 'home';
-    views.forEach((v) => { v.hidden = v.dataset.view !== target; });
-    navLinks.forEach((a) => {
-      if (a.dataset.route === target) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    });
-    document.title = TITLES[target];
-    if (crumbCur) crumbCur.textContent = CRUMBS[target];
-    if (target === 'feedback') mountTally(queryPart);
     const qs = new URLSearchParams(queryPart);
     const sect = target === 'home' ? qs.get('s') : '';
-    const sectEl = sect ? document.getElementById(sect) : null;
-    if (sectEl) sectEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    const viewChanged = currentView !== target;
+    currentView = target;
+    views.forEach((v) => { v.hidden = v.dataset.view !== target; });
+    setActiveNav(target, sect);
+    document.title = TITLES[target];
+    if (target === 'feedback') mountTally(queryPart);
+    scrollToSection(sect, !isInitial && !viewChanged);
   }
-  addEventListener('hashchange', route);
-  route();
+
+  // Handle clicks even when the URL hash hasn't changed (e.g. clicking the same jump link again)
+  jumpLinks.forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const sect = a.dataset.jump;
+      const expected = `#/?s=${sect}`;
+      if (location.hash === expected) {
+        e.preventDefault();
+        setActiveNav('home', sect);
+        scrollToSection(sect, true);
+      }
+    });
+  });
+  navLinks.forEach((a) => {
+    if (a.dataset.route !== 'home') return;
+    a.addEventListener('click', (e) => {
+      if (location.hash === '#/' || location.hash === '') {
+        e.preventDefault();
+        setActiveNav('home', '');
+        scrollToSection('', true);
+      }
+    });
+  });
+
+  addEventListener('hashchange', () => route(false));
+  route(true);
 })();
