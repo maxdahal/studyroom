@@ -165,7 +165,7 @@
       b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#191919' : '#ffffff');
+    if (meta) meta.setAttribute('content', dark ? '#18120c' : '#fff8f4');
   }
   for (const b of themeBtns) {
     b.addEventListener('click', () => {
