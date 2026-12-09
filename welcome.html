@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thanks for adding StudyRoom | StudyRoom for Canvas</title>
+  <meta name="description" content="StudyRoom for Canvas is installed. Open Canvas to start with a calmer workspace, themes, study sounds, and deadline reminders.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <link rel="stylesheet" href="design/theme.css?v=2">
+  <link rel="stylesheet" href="design/base.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sr-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="shell">
+    <aside class="rail" aria-label="Workspace navigation">
+      <div class="rail__top">
+        <a class="brand" href="./" aria-label="StudyRoom home">
+          <span class="brand__mark" aria-hidden="true">sr<span class="brand__dot">.</span></span>
+          <span class="brand__word">studyroom<span class="brand__dot">.</span></span>
+        </a>
+      </div>
+
+      <nav class="rail__nav" aria-label="Primary">
+        <div class="rail__group">
+          <p class="rail__label">Guide</p>
+          <a class="rail__link" href="./">Overview</a>
+          <a class="rail__link" href="./#/?s=palettes">Themes &amp; covers</a>
+          <a class="rail__link" href="./#/?s=tools">Study tools</a>
+        </div>
+        <div class="rail__group">
+          <p class="rail__label">Info</p>
+          <a class="rail__link fb-trigger" href="./#/feedback">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+            <span>Give feedback</span>
+            <span class="fb-trigger__dot" aria-hidden="true"></span>
+          </a>
+          <a class="rail__link" href="privacy.html">Privacy policy</a>
+          <a class="rail__link" href="./#/legal">Legal &amp; attribution</a>
+        </div>
+      </nav>
+
+      <div class="rail__foot">
+        <p class="rail__blurb">Free and private, built by a student.</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar__left">
+          <a class="brand brand--mobile" href="./" aria-label="StudyRoom home">
+            <span class="brand__word">studyroom<span class="brand__dot">.</span></span>
+          </a>
+          <div class="crumb" aria-label="Current page">
+            <span class="crumb__root">studyroom.</span>
+            <span class="crumb__sep" aria-hidden="true">/</span>
+            <span class="crumb__cur">Welcome</span>
+          </div>
+        </div>
+        <nav class="mobile-nav" aria-label="Mobile">
+          <a class="rail__link" href="./">Overview</a>
+          <a class="rail__link" href="privacy.html">Privacy</a>
+          <a class="rail__link fb-trigger" href="./#/feedback">Feedback</a>
+        </nav>
+        <div class="topbar__right">
+          <button class="theme-btn theme-btn--mobile" id="theme-toggle-mobile" type="button" aria-label="Switch light or dark theme" title="Switch theme"></button>
+        </div>
+      </header>
+
+      <main id="main" class="page">
+        <section class="status-hero">
+          <span class="status-badge status-badge--ok">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            Installed in Chrome
+          </span>
+          <h1 class="page-title">Thanks for adding StudyRoom</h1>
+          <p class="page-lead">I built StudyRoom on my own to make Canvas calmer to use every semester. You do not need an account, and none of your grades, classes, or activity ever leave your computer.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="./">Explore all features</a>
+            <a class="btn" href="./#/feedback">Give feedback</a>
+            <a class="btn btn--subtle" href="privacy.html">Privacy policy</a>
+          </div>
+        </section>
+
+        <section class="block" style="border-top: 0; padding-top: 32px;">
+          <h2 class="block__h">How to get started</h2>
+          <ol class="status-steps">
+            <li class="status-step">
+              <span class="status-step__n">1</span>
+              <h3>Open Canvas</h3>
+              <p>Go to your school's Canvas dashboard as usual. StudyRoom turns on automatically for <code>instructure.com</code> sites.</p>
+            </li>
+            <li class="status-step">
+              <span class="status-step__n">2</span>
+              <h3>Custom school address?</h3>
+              <p>If your Canvas URL does not end in <code>instructure.com</code>, click the StudyRoom icon in Chrome's toolbar and choose Turn on for this site.</p>
+            </li>
+            <li class="status-step">
+              <span class="status-step__n">3</span>
+              <h3>Make it yours</h3>
+              <p>Press <kbd>⌘,</kbd> on Mac or <kbd>Ctrl+,</kbd> on Windows while on Canvas to pick a theme, change course covers, add class times, or play study sounds. One switch turns StudyRoom off anytime.</p>
+            </li>
+          </ol>
+
+          <div class="status-shot">
+            <img id="welcome-shot" src="assets/shots/dash-light.png" alt="StudyRoom Canvas dashboard preview">
+          </div>
+        </section>
+
+        <footer class="foot">
+          <p class="foot__legal">I made StudyRoom on my own. Not affiliated with, endorsed by, or supported by Instructure, Inc. (Canvas LMS) or any school.</p>
+          <div class="foot__links">
+            <a href="./">Overview</a>
+            <a href="./#/feedback">Feedback</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="mailto:manahari.dahal1@gmail.com">Contact</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var SUN = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+      var MOON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+      var btn = document.getElementById('theme-toggle-mobile');
+      var shot = document.getElementById('welcome-shot');
+      function paint() {
+        var dark = document.documentElement.dataset.theme === 'dark';
+        if (btn) {
+          btn.innerHTML = dark ? SUN : MOON;
+          btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+        }
+        if (shot) shot.src = dark ? 'assets/shots/dash-dark.png' : 'assets/shots/dash-light.png';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#1c1c1e' : '#ffffff');
+      }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('sr-theme', next); } catch (e) {}
+          paint();
+        });
+      }
+      paint();
+    })();
+  </script>
+</body>
+</html>

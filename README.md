@@ -2,6 +2,7 @@
 
 StudyRoom is a Chrome extension that gives Canvas LMS a cleaner layout, light and dark themes, deadline tracking, and a built-in focus timer.
 
+- Chrome Web Store: https://chromewebstore.google.com/detail/studyroom-for-canvas/ponagopmlcojbeanjdlgklinjglkiiho
 - Website: https://maxdahal.github.io/studyroom/
 - Privacy policy: https://maxdahal.github.io/studyroom/privacy.html
 - Feedback and bug reports: https://maxdahal.github.io/studyroom/#/feedback
