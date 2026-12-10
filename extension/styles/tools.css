@@ -1,0 +1,604 @@
+/* StudyRoom: Let's study Media Player sheet (shadow root, after shell.css & controls.css).
+   Spotify / mobile media player proportions: soundscape cover art, track queue,
+   circular Play/Pause transport, sleek volume bar, and a fixed-height zero-shift
+   Warm light section. */
+
+:host(#cf-tools) {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: none;
+  pointer-events: none;
+}
+:host(#cf-tools.is-open),
+:host(#cf-tools.is-mini) { display: block; }
+:host(#cf-tools.is-mini) .tools-scrim,
+:host(#cf-tools.is-mini) .tools-pop { display: none; }
+:host(#cf-tools.is-open) .mp-mini { display: none; }
+
+.tools-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: rgba(8, 6, 4, 0.6);
+  pointer-events: auto;
+  animation: tools-scrim-in 160ms ease;
+}
+
+.tools-pop {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  width: min(360px, calc(100vw - 28px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--cf-shadow-floating, 0 28px 64px -16px rgba(0, 0, 0, 0.52));
+  pointer-events: auto;
+  animation: pop 190ms var(--sr-ease-out, ease);
+}
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -48%) scale(0.975); } }
+@keyframes tools-scrim-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tools-pop, .tools-scrim { animation: none; } }
+
+.tools-pop__timer { margin: 0; padding: 0; list-style: none; }
+.tools-pop__timer > li > .row { display: none !important; }
+.tools-pop__timer [data-row="focus"] > .fpanel {
+  display: grid !important;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* ---------- Top bar (Spotify Now Playing style) ---------- */
+.tools-pop .fpanel__head {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 8px;
+  border: 0;
+}
+.mp__iconbtn,
+.tools-pop .fpanel__min {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sr-shape-control, 12px);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.mp__iconbtn:hover,
+.tools-pop .fpanel__min:hover { background: var(--pill); color: var(--text); }
+.mp__iconbtn:focus-visible,
+.tools-pop .fpanel__min:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.mp__eyebrow {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+.tools-pop .fpanel__title {
+  color: var(--muted);
+  font: 500 12px/1.1 var(--cf-font, sans-serif);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.tools-pop .fpanel__state {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: 500 14px/1.2 var(--cf-font, sans-serif);
+}
+.tools-pop .fpanel.is-sound .fpanel__state {
+  background: transparent;
+  color: var(--primary);
+}
+.tools-pop .fpanel.is-lit:not(.is-sound) .fpanel__state {
+  background: transparent;
+  color: #f5a524;
+}
+
+/* ---------- Main Media Player Stage ---------- */
+.mp__stage {
+  padding: 6px 22px 18px;
+}
+
+.snd.snd--hero {
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
+
+/* Soundscape Album Cover Art */
+.mp__cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 162px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #27384c 0%, #1b2532 55%, #161d26 100%);
+  color: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.48);
+  transition: transform 180ms ease, box-shadow 220ms ease;
+}
+.mp__cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.16), transparent 60%);
+  pointer-events: none;
+}
+.mp__cover:hover { transform: scale(1.01); }
+.mp__cover:active { transform: scale(0.99); }
+.mp__cover:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.mp__cover.is-playing {
+  box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.62);
+}
+
+/* Per-soundscape mood gradients (shared by full cover art and mini player tile) */
+:is(.mp__cover, .mp-mini__art)[data-sound="rain"]   { background: linear-gradient(140deg, #2b4159 0%, #1b2938 56%, #131c26 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="storm"]  { background: linear-gradient(140deg, #323354 0%, #1f2036 56%, #151624 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="ocean"]  { background: linear-gradient(140deg, #1d4e5f 0%, #143644 56%, #0f2530 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="stream"] { background: linear-gradient(140deg, #245254 0%, #18383b 56%, #11272a 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="forest"] { background: linear-gradient(140deg, #284639 0%, #1b3127 56%, #13221c 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="night"]  { background: linear-gradient(140deg, #252b4a 0%, #181c33 56%, #101322 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="fire"]   { background: linear-gradient(140deg, #643520 0%, #402114 56%, #29150d 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="cafe"]   { background: linear-gradient(140deg, #573e2a 0%, #39281b 56%, #241911 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="lofi"]   { background: linear-gradient(140deg, #4b3154 0%, #312038 56%, #201526 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="fan"]    { background: linear-gradient(140deg, #363f48 0%, #242a30 56%, #181c20 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="white"]  { background: linear-gradient(140deg, #474a52 0%, #2f3138 56%, #1e2026 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="pink"]   { background: linear-gradient(140deg, #593b47 0%, #3b2730 56%, #261920 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="brown"]  { background: linear-gradient(140deg, #4d3b2f 0%, #33271f 56%, #211914 100%); }
+:is(.mp__cover, .mp-mini__art)[data-sound="off"]    {
+  background: var(--pill);
+  border-color: var(--line);
+  color: var(--muted);
+  box-shadow: none;
+}
+
+.mp__cover-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+.mp__cover[data-sound="off"] .mp__cover-icon { background: transparent; }
+.mp__cover.is-playing .mp__cover-icon {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.04);
+}
+
+.mp__cover-eq {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.36);
+  color: #fff;
+  font: 500 12px/1 var(--cf-font, sans-serif);
+  letter-spacing: 0.02em;
+}
+.mp__cover-eq[hidden] { display: none; }
+.mp__cover-eq .snd__eq i { background: #fff; }
+
+/* Track Title & Queue Picker Row */
+.snd.snd--hero .snd__pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 4px 4px 4px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+}
+.snd.snd--hero .snd__pick:hover { background: var(--pill); }
+.snd.snd--hero .snd__pick[aria-expanded="true"] { background: var(--pill); }
+.snd.snd--hero .snd__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.snd.snd--hero .snd__label {
+  color: var(--text);
+  font: 500 19px/1.15 var(--cf-font, sans-serif);
+  letter-spacing: 0;
+}
+.snd__meta {
+  color: var(--muted);
+  font: 500 14px/1.2 var(--cf-font, sans-serif);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.snd.snd--hero .snd__chev {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--sr-shape-control, 12px);
+  color: var(--text-2);
+}
+.snd.snd--hero .snd__pick:hover .snd__chev { color: var(--text); }
+
+/* Iconic Spotify / Apple Music 3-button transport */
+.player__transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 2px 0;
+}
+.player__skip {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sr-shape-control, 12px);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+.player__skip:hover { background: var(--pill); color: var(--text); }
+.player__skip:active { transform: scale(0.92); }
+.player__skip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Play / Pause: M3 FAB (56px, large shape, primary container, level 3). */
+.snd.snd--hero .snd__play {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--sr-accent-wash, var(--primary));
+  color: var(--sr-on-accent-wash, var(--on-primary));
+  box-shadow: var(--sr-lift-3, 0 4px 8px 3px rgba(0, 0, 0, 0.15));
+  cursor: pointer;
+  transition: background-color 150ms var(--sr-ease, ease), box-shadow 150ms ease;
+}
+.snd.snd--hero .snd__play:hover { background: color-mix(in srgb, var(--sr-on-accent-wash, #fff) 8%, var(--sr-accent-wash, var(--primary))); }
+.snd.snd--hero .snd__play:active { box-shadow: var(--sr-lift-2, none); }
+.snd.snd--hero .snd__play .icon,
+.snd.snd--hero .snd__play svg { color: inherit; }
+.snd.snd--hero .snd__play:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+/* Track list overlay sheet (fits cleanly inside the player card like Spotify Queue) */
+.snd.snd--hero .snd__menu {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: none;
+  z-index: 6;
+  border-radius: 16px;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+/* Sleek iOS / Spotify Volume Slider */
+.player__volrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+  color: var(--text-2);
+  transition: opacity 150ms ease;
+}
+.player__volrow.is-off { opacity: 0.42; }
+.player__mute {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-left: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sr-shape-control, 12px);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.player__mute:hover { background: var(--pill); color: var(--text); }
+.player__mute:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.player__vol {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.player__vol::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--text) 0 var(--fill, 40%), color-mix(in srgb, var(--text) 16%, transparent) var(--fill, 40%) 100%);
+}
+.player__vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 120ms ease;
+}
+.player__vol:hover::-webkit-slider-thumb,
+.player__vol:active::-webkit-slider-thumb { transform: scale(1.2); }
+.player__vol:focus-visible { outline: none; }
+.player__vol:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 45%, transparent); }
+.player__vval {
+  flex: none;
+  min-width: 30px;
+  color: var(--muted);
+  font: 500 12px/1 var(--cf-font, sans-serif); font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Fixed-Height Zero-Shift Warm Light Section ---------- */
+.mp__light {
+  display: grid;
+  gap: 8px;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--line);
+}
+.mp__light .flight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.flight__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+.flight__label .icon { color: var(--text-2); transition: color 160ms ease; }
+.fpanel.is-lit .flight__label .icon { color: #f5a524; }
+.flight__k {
+  color: var(--text);
+  font: 500 14px/1.2 var(--cf-font, sans-serif);
+}
+
+/* Warmth slider stays mounted at fixed height — dims cleanly when OFF (0px shift) */
+.tools-pop .flight__warm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-2);
+  transition: opacity 160ms ease;
+}
+.tools-pop .flight__warm.is-off { opacity: 0.42; cursor: not-allowed; }
+.flight__range:disabled { cursor: not-allowed; pointer-events: none; }
+.flight__wk { flex: none; font-size: 12px; font-weight: 500; color: var(--muted); }
+.flight__val {
+  flex: none;
+  min-width: 30px;
+  color: var(--text);
+  font: 500 12px/1 var(--cf-font, sans-serif); font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.tools-pop .flight__warm.is-off .flight__val { color: var(--muted); }
+.flight__range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.flight__range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #f5a524 0 var(--fill, 50%), color-mix(in srgb, var(--text) 16%, transparent) var(--fill, 50%) 100%);
+}
+.tools-pop .flight__warm.is-off .flight__range::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, color-mix(in srgb, var(--text) 32%, transparent) 0 var(--fill, 50%), color-mix(in srgb, var(--text) 14%, transparent) var(--fill, 50%) 100%);
+}
+.flight__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2.5px #f5a524, 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: transform 120ms ease, box-shadow 160ms ease;
+}
+.tools-pop .flight__warm.is-off .flight__range::-webkit-slider-thumb {
+  background: var(--text-2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.flight__range:active::-webkit-slider-thumb { transform: scale(1.1); }
+.flight__range:focus-visible { outline: none; }
+.flight__range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #f5a524, 0 0 0 5px var(--primary); }
+
+/* ---------- Spotify-style Floating Mini Player ---------- */
+.mp-mini {
+  position: fixed;
+  left: var(--mp-center-x, 50%);
+  bottom: 20px;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  width: min(420px, calc(100vw - 28px));
+  height: 60px;
+  padding: 0 14px 0 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-focus, var(--line));
+  border-radius: var(--sr-shape-control, 12px);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--cf-shadow-floating, 0 18px 42px -12px rgba(0, 0, 0, 0.5));
+  pointer-events: auto;
+  animation: mp-mini-in 180ms var(--sr-ease-out, ease);
+}
+@keyframes mp-mini-in { from { opacity: 0; transform: translate(-50%, 10px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .mp-mini { animation: none; } }
+
+.mp-mini__info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  justify-self: start;
+  max-width: 100%;
+  padding: 4px 6px 4px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+.mp-mini__info:hover { background: var(--pill); }
+.mp-mini__info:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.mp-mini__art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  color: rgba(255, 255, 255, 0.94);
+}
+.mp-mini__art .snd__eq i { background: #fff; }
+
+.mp-mini__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.mp-mini__title {
+  overflow: hidden;
+  color: var(--text);
+  font: 500 14px/1.15 var(--cf-font, sans-serif);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-mini__meta {
+  color: var(--muted);
+  font: 500 12px/1.1 var(--cf-font, sans-serif);
+}
+.mp-mini.is-playing .mp-mini__meta { color: var(--primary); }
+
+.mp-mini__ctrl {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+}
+.mp-mini__win {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 2px;
+}
+.mp-mini__btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sr-shape-control, 12px);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.mp-mini__btn:hover { background: var(--pill); color: var(--text); }
+.mp-mini__btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.mp-mini__play {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--sr-shape-control, 12px);
+  background: var(--text);
+  color: var(--card);
+  cursor: pointer;
+  transition: transform 120ms ease, opacity 140ms ease;
+}
+.mp-mini__play:hover { transform: scale(1.05); opacity: 0.94; }
+.mp-mini__play:active { transform: scale(0.94); }
+.mp-mini__play .icon,
+.mp-mini__play svg { color: var(--card); }
+.mp-mini__play:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Material 3 size scale: every icon button 40px. */
+.mp-mini__btn, .mp__iconbtn, .player__mute, .mp-mini__play, .player__skip { width: 40px; height: 40px; min-width: 40px; }
+.fpanel__min.mp__iconbtn, .mp__iconbtn.mp__min { width: 40px; height: 40px; }
+.tools-pop .fpanel__min { width: 40px; height: 40px; }

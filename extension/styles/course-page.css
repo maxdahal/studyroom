@@ -1,0 +1,446 @@
+/* =========================================================
+   Canvas Flow: course-page.css
+   Course pages (/courses/:id/...) and Grades: the grouped course
+   sub-navigation, module cards, and the Professor HTML Shield.
+
+   Light theme: Canvas's own colors are kept. Only modules get the
+   card polish, which is safe on white.
+
+   Midnight / OLED: the page surfaces and text go dark together, and
+   the Professor HTML Shield neutralises hard-coded inline colors in
+   course content so nothing ends up black-on-dark or in a white box.
+
+   Rule of thumb: self-contained colored components (buttons,
+   badges, pills, popups and trays) keep their own colors. We only
+   recolor text that sits on surfaces we have darkened.
+   ========================================================= */
+
+/* ---------- Unified warm editorial canvas across Course & Grades (all themes) ---------- */
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) {
+  background: var(--cf-bg-canvas) !important;
+  color: var(--cf-text-primary);
+}
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) :is(#application, #wrapper, #main, .ic-Layout-wrapper, .ic-Layout-contentWrapper, .ic-Layout-columns, .ic-Layout-contentMain, #not_right_side, #content-wrapper, #content, #left-side, #right-side-wrapper, #right-side, .ic-app-main-content, .ic-app-nav-toggle-and-crumbs, #breadcrumbs, .header-bar, .header-bar-outer-container, .page-toolbar, .sticky-toolbar, #course_home_content) {
+  background: transparent !important;
+}
+/* Canvas paints its title bar and toolbars white. On tinted themes
+   (Warm Paper, Sage...) that left a white band, so they sit on the page
+   colour in every theme, and the course title takes the theme's ink. */
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) :is(.header-bar, .page-toolbar, .sticky-toolbar) {
+  border-color: var(--cf-border-subtle) !important;
+  box-shadow: none !important;
+}
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) :is(.header-bar, .page-toolbar) :is(h1, h2, .course-title, .page-heading) {
+  color: var(--cf-text-primary) !important;
+}
+
+/* ---------- Modules & assignment lists (all themes) ---------- */
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) :is(.item-group-container, .context_module) {
+  margin-bottom: 18px !important;
+  border: 1px solid var(--cf-border) !important;
+  border-radius: 16px !important;
+  background: var(--cf-bg-card) !important;
+  box-shadow: var(--cf-shadow-card, none) !important;
+  overflow: hidden !important;
+}
+
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) :is(.ig-header, .item-group-condensed > .ig-header) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--cf-border) !important;
+  background: color-mix(in srgb, var(--cf-text-primary) 3%, var(--cf-bg-card)) !important;
+}
+
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) .ig-row {
+  border-bottom: 1px solid var(--cf-border-subtle) !important;
+  background: transparent !important;
+  color: var(--cf-text-primary) !important;
+  transition: background-color 120ms ease;
+}
+
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) .ig-row:hover { background: var(--cf-hover) !important; }
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) .ig-list { border: 0 !important; }
+
+/* =========================================================
+   Dark themes only below this line
+   ========================================================= */
+
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) {
+  background: var(--cf-bg-canvas) !important;
+  color: var(--cf-text-primary) !important;
+}
+
+/* Page shell */
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) :is(#application, #wrapper, #main, .ic-Layout-wrapper, .ic-Layout-contentWrapper, .ic-Layout-columns, .ic-Layout-contentMain, #not_right_side, #content-wrapper, #content, #left-side, #right-side-wrapper, #right-side, .ic-app-main-content, .ic-app-nav-toggle-and-crumbs, #breadcrumbs, .header-bar, .page-toolbar, .sticky-toolbar, #course_home_content) {
+  border-color: var(--cf-border) !important;
+  background: transparent !important;
+}
+
+/* Text on our surfaces */
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, td, th, legend, figcaption, .ig-title, .title, .name, .page-title):not(.btn *, .Button *, [class*="-baseButton"] *, .badge *, .pill *) {
+  color: var(--cf-text-primary);
+}
+
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper :is(.ig-details, .muted, .text-muted, .screenreader-only + span, .ic-item-row__meta, small, .subtitle) {
+  color: var(--cf-text-secondary) !important;
+}
+
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper a:not(.btn, .Button, [class*="-baseButton"], [role="button"]) {
+  color: var(--sr-accent);
+}
+
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper :is(.ig-title, .ig-row a.ig-title, #section-tabs a) {
+  color: var(--cf-text-primary) !important;
+}
+
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #section-tabs a { color: var(--cf-text-secondary) !important; }
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #section-tabs a.active { color: var(--cf-text-primary) !important; }
+
+/* InstUI (React) text and headings: they hard-code dark grey. */
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #content :is([class$="-text"], [class$="-heading"], [class*="-text "], [class*="-heading "]):not([class*="-baseButton"] *, [class*="-badge"] *, [class*="-pill"] *) {
+  color: var(--cf-text-primary) !important;
+}
+
+/* Legacy buttons */
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper :is(.btn, .Button):not(.btn-primary, .Button--primary) {
+  border-color: var(--cf-border) !important;
+  background: var(--cf-bg-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--cf-text-primary) !important;
+  text-shadow: none !important;
+}
+
+/* Forms */
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]), textarea, select) {
+  border-color: var(--cf-border) !important;
+  background: var(--cf-bg-surface) !important;
+  color: var(--cf-text-primary) !important;
+}
+
+/* Tables (grades, rubrics, assignment details) */
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper :is(table, thead, tbody, tr, th, td, .ic-Table, #grades_summary, .summary) {
+  border-color: var(--cf-border) !important;
+  background-color: transparent !important;
+}
+
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper :is(tr:hover > td, .student_assignment:hover > *) { background-color: var(--cf-hover) !important; }
+
+/* Common light panels Canvas draws inside course pages */
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper :is(.ic-notification, .alert:not(.alert-error, .alert-danger), .announcement, .discussion-entry, .entry-content, .ic-announcement-row, .student-grades-list, #assignment_show .description, .rubric_container, .ic-Action-header, .ig-empty-msg, .item-group-expandable) {
+  border-color: var(--cf-border) !important;
+  background-color: var(--cf-bg-surface) !important;
+  color: var(--cf-text-primary) !important;
+}
+
+/* Canvas's white text-fade overlays */
+body.cf-active.cf-dark #wrapper .event-details::after {
+  background: linear-gradient(to right, transparent 0%, var(--cf-bg-canvas) 80%) !important;
+}
+
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #wrapper hr { border-color: var(--cf-border) !important; }
+
+/* =========================================================
+   Professor HTML Shield (dark themes)
+   Course content (.user_content) often carries inline styles such as
+   style="color: #000; background-color: #fff". Resolved in four steps:
+     1. near-black text on no background   -> theme text
+     2. exactly-white boxes                -> transparent, theme text
+     3. light-grey panels / table cells    -> dark surface, theme text
+     4. any other background (highlights, colored callouts) keeps its
+        color and gets dark text, unless the author set light text
+   White is matched exactly ("#fff;" or at the end of the style), so a
+   yellow "#ffff00" is never mistaken for white.
+   ========================================================= */
+
+body.cf-active.cf-dark .user_content { color: var(--cf-text-primary) !important; }
+
+/* 1 */
+body.cf-active.cf-dark .user_content :is(
+  [style*="color: #000"], [style*="color: #111"], [style*="color: #222"],
+  [style*="color: #333"], [style*="color: #2d3b45"], [style*="color: #2D3B45"],
+  [style*="color: black"], [style*="color: rgb(0, 0, 0)"], [style*="color: rgb(34, 34, 34)"],
+  [style*="color: rgb(51, 51, 51)"], [style*="color: rgb(45, 59, 69)"], [style*="color: windowtext"],
+  [style*="color:#000"], [style*="color:#333"], [style*="color:black"],
+  [style*="color:rgb(0,0,0)"]
+):not([style*="background"]) {
+  color: var(--cf-text-primary) !important;
+}
+
+/* 2 */
+body.cf-active.cf-dark .user_content :is(
+  [style*="background-color: #fff;"], [style$="background-color: #fff"], [style*="background-color: #FFF;"],
+  [style$="background-color: #FFF"], [style*="background-color: #ffffff;"], [style$="background-color: #ffffff"],
+  [style*="background-color: #FFFFFF;"], [style$="background-color: #FFFFFF"], [style*="background-color: white;"],
+  [style$="background-color: white"], [style*="background-color: rgb(255, 255, 255);"], [style$="background-color: rgb(255, 255, 255)"],
+  [style*="background-color: rgb(255,255,255);"], [style$="background-color: rgb(255,255,255)"], [style*="background-color: #fefefe;"],
+  [style$="background-color: #fefefe"], [style*="background-color: #fdfdfd;"], [style$="background-color: #fdfdfd"],
+  [style*="background-color: transparent;"], [style$="background-color: transparent"], [style*="background-color:#fff;"],
+  [style$="background-color:#fff"], [style*="background-color:#FFF;"], [style$="background-color:#FFF"],
+  [style*="background-color:#ffffff;"], [style$="background-color:#ffffff"], [style*="background-color:#FFFFFF;"],
+  [style$="background-color:#FFFFFF"], [style*="background-color:white;"], [style$="background-color:white"],
+  [style*="background-color:rgb(255, 255, 255);"], [style$="background-color:rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255);"],
+  [style$="background-color:rgb(255,255,255)"], [style*="background-color:#fefefe;"], [style$="background-color:#fefefe"],
+  [style*="background-color:#fdfdfd;"], [style$="background-color:#fdfdfd"], [style*="background-color:transparent;"],
+  [style$="background-color:transparent"], [style*="background: #fff;"], [style$="background: #fff"],
+  [style*="background: #FFF;"], [style$="background: #FFF"], [style*="background: #ffffff;"],
+  [style$="background: #ffffff"], [style*="background: #FFFFFF;"], [style$="background: #FFFFFF"],
+  [style*="background: white;"], [style$="background: white"], [style*="background: rgb(255, 255, 255);"],
+  [style$="background: rgb(255, 255, 255)"], [style*="background: rgb(255,255,255);"], [style$="background: rgb(255,255,255)"],
+  [style*="background: #fefefe;"], [style$="background: #fefefe"], [style*="background: #fdfdfd;"],
+  [style$="background: #fdfdfd"], [style*="background: transparent;"], [style$="background: transparent"],
+  [style*="background:#fff;"], [style$="background:#fff"], [style*="background:#FFF;"],
+  [style$="background:#FFF"], [style*="background:#ffffff;"], [style$="background:#ffffff"],
+  [style*="background:#FFFFFF;"], [style$="background:#FFFFFF"], [style*="background:white;"],
+  [style$="background:white"], [style*="background:rgb(255, 255, 255);"], [style$="background:rgb(255, 255, 255)"],
+  [style*="background:rgb(255,255,255);"], [style$="background:rgb(255,255,255)"], [style*="background:#fefefe;"],
+  [style$="background:#fefefe"], [style*="background:#fdfdfd;"], [style$="background:#fdfdfd"],
+  [style*="background:transparent;"], [style$="background:transparent"]
+) {
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--cf-text-primary) !important;
+}
+
+/* 3 */
+body.cf-active.cf-dark .user_content :is(
+  [style*="background-color: #f0"], [style*="background-color: #f1"], [style*="background-color: #f2"],
+  [style*="background-color: #f3"], [style*="background-color: #f4"], [style*="background-color: #f5"],
+  [style*="background-color: #f6"], [style*="background-color: #f7"], [style*="background-color: #f8"],
+  [style*="background-color: #f9"], [style*="background-color: #fa"], [style*="background-color: #fb"],
+  [style*="background-color: #fc"], [style*="background-color: #fd"], [style*="background-color: #F0"],
+  [style*="background-color: #F1"], [style*="background-color: #F2"], [style*="background-color: #F3"],
+  [style*="background-color: #F4"], [style*="background-color: #F5"], [style*="background-color: #F6"],
+  [style*="background-color: #F7"], [style*="background-color: #F8"], [style*="background-color: #F9"],
+  [style*="background-color: #FA"], [style*="background-color: #FB"], [style*="background-color: #FC"],
+  [style*="background-color: #FD"], [style*="background-color: #e"], [style*="background-color: #E"],
+  [style*="background-color: #ddd"], [style*="background-color: #DDD"], [style*="background-color: #ccc"],
+  [style*="background-color: #CCC"], [style*="background-color: rgb(24"], [style*="background-color: rgb(23"],
+  [style*="background-color: rgb(22"], [style*="background-color: whitesmoke"], [style*="background-color: gainsboro"],
+  [style*="background-color: lightgray"], [style*="background-color: lightgrey"]
+) {
+  background-color: var(--cf-bg-surface) !important;
+  color: var(--cf-text-primary) !important;
+}
+
+/* 4 */
+body.cf-active.cf-dark .user_content [style*="background"]:not(
+  [style*="background-color: #fff;"], [style$="background-color: #fff"], [style*="background-color: #FFF;"],
+  [style$="background-color: #FFF"], [style*="background-color: #ffffff;"], [style$="background-color: #ffffff"],
+  [style*="background-color: #FFFFFF;"], [style$="background-color: #FFFFFF"], [style*="background-color: white;"],
+  [style$="background-color: white"], [style*="background-color: rgb(255, 255, 255);"], [style$="background-color: rgb(255, 255, 255)"],
+  [style*="background-color: rgb(255,255,255);"], [style$="background-color: rgb(255,255,255)"], [style*="background-color: #fefefe;"],
+  [style$="background-color: #fefefe"], [style*="background-color: #fdfdfd;"], [style$="background-color: #fdfdfd"],
+  [style*="background-color: transparent;"], [style$="background-color: transparent"], [style*="background-color:#fff;"],
+  [style$="background-color:#fff"], [style*="background-color:#FFF;"], [style$="background-color:#FFF"],
+  [style*="background-color:#ffffff;"], [style$="background-color:#ffffff"], [style*="background-color:#FFFFFF;"],
+  [style$="background-color:#FFFFFF"], [style*="background-color:white;"], [style$="background-color:white"],
+  [style*="background-color:rgb(255, 255, 255);"], [style$="background-color:rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255);"],
+  [style$="background-color:rgb(255,255,255)"], [style*="background-color:#fefefe;"], [style$="background-color:#fefefe"],
+  [style*="background-color:#fdfdfd;"], [style$="background-color:#fdfdfd"], [style*="background-color:transparent;"],
+  [style$="background-color:transparent"], [style*="background: #fff;"], [style$="background: #fff"],
+  [style*="background: #FFF;"], [style$="background: #FFF"], [style*="background: #ffffff;"],
+  [style$="background: #ffffff"], [style*="background: #FFFFFF;"], [style$="background: #FFFFFF"],
+  [style*="background: white;"], [style$="background: white"], [style*="background: rgb(255, 255, 255);"],
+  [style$="background: rgb(255, 255, 255)"], [style*="background: rgb(255,255,255);"], [style$="background: rgb(255,255,255)"],
+  [style*="background: #fefefe;"], [style$="background: #fefefe"], [style*="background: #fdfdfd;"],
+  [style$="background: #fdfdfd"], [style*="background: transparent;"], [style$="background: transparent"],
+  [style*="background:#fff;"], [style$="background:#fff"], [style*="background:#FFF;"],
+  [style$="background:#FFF"], [style*="background:#ffffff;"], [style$="background:#ffffff"],
+  [style*="background:#FFFFFF;"], [style$="background:#FFFFFF"], [style*="background:white;"],
+  [style$="background:white"], [style*="background:rgb(255, 255, 255);"], [style$="background:rgb(255, 255, 255)"],
+  [style*="background:rgb(255,255,255);"], [style$="background:rgb(255,255,255)"], [style*="background:#fefefe;"],
+  [style$="background:#fefefe"], [style*="background:#fdfdfd;"], [style$="background:#fdfdfd"],
+  [style*="background:transparent;"], [style$="background:transparent"], [style*="background-color: #f0"],
+  [style*="background-color: #f1"], [style*="background-color: #f2"], [style*="background-color: #f3"],
+  [style*="background-color: #f4"], [style*="background-color: #f5"], [style*="background-color: #f6"],
+  [style*="background-color: #f7"], [style*="background-color: #f8"], [style*="background-color: #f9"],
+  [style*="background-color: #fa"], [style*="background-color: #fb"], [style*="background-color: #fc"],
+  [style*="background-color: #fd"], [style*="background-color: #F0"], [style*="background-color: #F1"],
+  [style*="background-color: #F2"], [style*="background-color: #F3"], [style*="background-color: #F4"],
+  [style*="background-color: #F5"], [style*="background-color: #F6"], [style*="background-color: #F7"],
+  [style*="background-color: #F8"], [style*="background-color: #F9"], [style*="background-color: #FA"],
+  [style*="background-color: #FB"], [style*="background-color: #FC"], [style*="background-color: #FD"],
+  [style*="background-color: #e"], [style*="background-color: #E"], [style*="background-color: #ddd"],
+  [style*="background-color: #DDD"], [style*="background-color: #ccc"], [style*="background-color: #CCC"],
+  [style*="background-color: rgb(24"], [style*="background-color: rgb(23"], [style*="background-color: rgb(22"],
+  [style*="background-color: whitesmoke"], [style*="background-color: gainsboro"], [style*="background-color: lightgray"],
+  [style*="background-color: lightgrey"], [style*=" color: #fff"], [style^="color: #fff"],
+  [style*=";color:#fff"], [style*=" color: white"], [style^="color: white"],
+  [style*=" color: rgb(255"], [style^="color: rgb(255"], [style*=" color: #FFF"],
+  [style^="color: #FFF"]
+),
+body.cf-active.cf-dark .user_content mark {
+  color: #0F172A !important;
+}
+
+body.cf-active.cf-dark .user_content :is(table, th, td) { border-color: var(--cf-border) !important; }
+
+body.cf-active.cf-dark .user_content a:not([style*="color"]) { color: var(--sr-accent) !important; }
+
+/* Transparent PNG diagrams drawn in black need a paper backing. */
+body.cf-active.cf-dark .user_content img:not([src*="emoji"], [class*="equation_image"]) {
+  border-radius: 8px;
+  background-color: #FFFFFF;
+}
+
+body.cf-active.cf-dark .user_content img.equation_image {
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  padding: 1px 3px;
+}
+
+
+/* =========================================================
+   Course sub-navigation: a 220px panel beside the docked 56px rail.
+   OVERVIEW / COURSEWORK / RESOURCES headers are small microcaps; links
+   are single-line rows that truncate instead of wrapping. Native <li>s
+   keep their DOM position; `order` regroups them.
+   ========================================================= */
+body.cf-active.course-menu-expanded #left-side {
+  width: var(--cf-course-nav-width) !important;
+  left: calc(var(--cf-course-nav-width) * -1) !important;
+}
+body.cf-active.course-menu-expanded #main.ic-Layout-columns,
+body.cf-active.course-menu-expanded .ic-Layout-columns:has(> #left-side) {
+  margin-left: var(--cf-course-nav-width) !important;
+}
+
+body.cf-active #left-side {
+  box-sizing: border-box !important;
+  min-height: 100%;
+  padding: 16px 12px 24px !important;
+  border-right: 1px solid var(--cf-border) !important;
+  background: var(--cf-bg-shell) !important;
+}
+
+#cf-course-head { display: block; margin: 0 4px 14px; padding: 0 0 12px; border-bottom: 1px solid var(--cf-border); }
+body.cf-active .cf-course-head__code {
+  overflow: hidden;
+  color: var(--cf-text-primary);
+  font-family: var(--cf-font-serif);
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.cf-active .cf-course-head__meta {
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--cf-text-secondary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.cf-active #section-tabs {
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.cf-active #section-tabs > li { min-width: 0; margin: 0 !important; list-style: none; }
+body.cf-active #section-tabs > li.cf-sect { display: none !important; }
+
+/* Links: quiet editorial pills on flush left course menu */
+body.cf-active #left-side #section-tabs > li > a,
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #left-side #section-tabs > li > a {
+  display: flex !important;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-left: 0 !important;
+  border-radius: var(--sr-shape-control, 12px) !important;
+  background: transparent !important;
+  color: var(--cf-text-secondary) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 40px;
+  letter-spacing: var(--cf-letter-spacing-snug);
+  text-decoration: none !important;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+  transition: background-color var(--cf-transition), color var(--cf-transition);
+}
+
+body.cf-active #left-side #section-tabs > li > a:hover,
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #left-side #section-tabs > li > a:hover {
+  background: color-mix(in srgb, var(--sr-ink) 8%, transparent) !important;
+  color: var(--cf-text-primary) !important;
+}
+
+/* Active page: the M3 active indicator, same as the top bar and Settings.
+   Modern = secondary container, Solid = primary. Both selectors carry the
+   dark-page variant so dark mode can't outrank the accent (Dec 7 fix). */
+body.cf-active #left-side #section-tabs > li > a:is(.active, [aria-current="page"], [data-cf-current]),
+body.cf-active.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #left-side #section-tabs > li > a:is(.active, [aria-current="page"], [data-cf-current]) {
+  border-radius: var(--sr-shape-control, 12px) !important;
+  background: var(--sr-picked) !important;
+  box-shadow: none !important;
+  color: var(--sr-on-picked) !important;
+  font-weight: 600 !important;
+}
+body.cf-active.cf-accent-solid #left-side #section-tabs > li > a:is(.active, [aria-current="page"], [data-cf-current]),
+body.cf-active.cf-accent-solid.cf-dark:is([data-canvas-page="course"], [data-canvas-page="grades"]) #left-side #section-tabs > li > a:is(.active, [aria-current="page"], [data-cf-current]) {
+  background: var(--sr-accent) !important;
+  color: var(--sr-on-accent) !important;
+}
+
+body.cf-active #section-tabs > li > a :is(.nav-icon, i) { flex: none; margin-left: auto; color: inherit !important; }
+
+#cf-course-search { display: block; margin: 0 0 4px; }
+
+/* Course pages: the right column is a 300px inspector. */
+@media (min-width: 1100px) {
+  body.cf-active[data-canvas-page="course"] #right-side-wrapper {
+    flex: 0 0 300px !important;
+    width: 300px !important;
+    border-left: 1px solid var(--cf-border) !important;
+  }
+}
+
+/* ---------- Assignment groups: one continuous card ----------
+   Canvas draws light side borders on every .ig-row and no frame on the
+   group, so groups read as broken boxes on dark surfaces. Paint only. */
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) .assignment_group > .item-group-condensed {
+  margin-bottom: 18px !important;
+  padding: 0 !important;
+  border: 1px solid var(--cf-border) !important;
+  border-radius: 16px !important;
+  background: var(--cf-bg-card) !important;
+  overflow: hidden !important;
+}
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) :is(.assignment_group, .context_module, .item-group-container) .ig-row {
+  border-left: 0 !important;
+  border-right: 0 !important;
+}
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) :is(.assignment_group, .context_module, .item-group-container) .ig-list > li:last-child .ig-row { border-bottom: 0 !important; }
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) .ig-header {
+  padding: 12px 16px !important;
+  border-radius: 0 !important;
+}
+
+/* Canvas buttons: our radius and sentence case. Same buttons, same labels. */
+body.cf-active:is([data-canvas-page="course"], [data-canvas-page="grades"]) #content :is(.btn, .Button) {
+  border-radius: var(--cf-radius-md) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+/* School accessibility tool (Panorama) buttons: quieter until used. Still there, still clickable. */
+body.cf-active #content .panorama-alternative-formats-button {
+  opacity: 0.55;
+  transition: opacity var(--cf-transition);
+}
+body.cf-active #content .panorama-alternative-formats-button:is(:hover, :focus-visible),
+body.cf-active #content .ig-row:hover .panorama-alternative-formats-button { opacity: 1; }
+
+/* Teacher highlights (yellow marker and similar) keep their color in dark
+   mode, slightly dimmed so they don't glare against near-black. */
+body.cf-active.cf-dark #content :is(.user_content, .show-content) :is(span, mark, p, td, div)[style*="background"] {
+  filter: brightness(0.82) saturate(0.9);
+}

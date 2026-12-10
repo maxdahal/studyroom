@@ -1,0 +1,56 @@
+@font-face { font-family: "CF Roboto Flex"; src: url("fonts/roboto-flex.woff2") format("woff2"); font-weight: 100 1000; }
+
+/* Toolbar popup, Material 3 (Google blue baseline). It lives outside Canvas,
+   so it sets the M3 roles itself; controls.css reads the same names. */
+:root {
+  color-scheme: light dark;
+  --sr-desk: #f8f9ff; --sr-layer-3: #e6e8f0; --sr-layer-4: #e0e2ea;
+  --sr-ink: #191c20; --sr-ink-soft: #43474e;
+  --sr-edge: #73777f; --sr-rule: #c3c6cf;
+  --sr-accent: #0b57d0; --sr-on-accent: #ffffff;
+  --sr-on-accent-wash: #041e49;
+  --sr-picked: #d3e3fd; --sr-on-picked: #041e49;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sr-desk: #111318; --sr-layer-3: #282a2f; --sr-layer-4: #33353a;
+    --sr-ink: #e2e2e9; --sr-ink-soft: #c4c6d0;
+    --sr-edge: #8d9199; --sr-rule: #43474e;
+    --sr-accent: #a8c7fa; --sr-on-accent: #062e6f;
+    --sr-on-accent-wash: #d3e3fd;
+    --sr-picked: #0842a0; --sr-on-picked: #d3e3fd;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 16px 24px 20px;
+  background: var(--sr-desk);
+  color: var(--sr-ink);
+  font: 450 14px/20px "CF Roboto Flex", Roboto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; }
+h1 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 500; }
+.sr-dot { color: var(--sr-accent); }
+.desc { margin: 4px 0 16px; color: var(--sr-ink-soft); }
+
+/* Filled button; .btn--ghost is the outlined variant. */
+.btn {
+  display: flex; align-items: center; justify-content: space-between; width: 100%; height: 40px;
+  padding: 0 24px; border: 1px solid transparent; border-radius: var(--sr-shape-control, 12px);
+  background: var(--sr-accent); color: var(--sr-on-accent);
+  font: inherit; font-weight: 500; letter-spacing: 0.01em; cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms ease;
+}
+.btn:hover:not(:disabled) { background: color-mix(in srgb, var(--sr-on-accent) 8%, var(--sr-accent)); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15); }
+.btn:disabled { background: color-mix(in srgb, var(--sr-ink) 12%, transparent); color: color-mix(in srgb, var(--sr-ink) 38%, transparent); cursor: default; }
+.btn--ghost { justify-content: center; border-color: var(--sr-edge); background: transparent; color: var(--sr-accent); }
+.btn--ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--sr-accent) 8%, transparent); box-shadow: none; }
+kbd { color: color-mix(in srgb, var(--sr-on-accent) 75%, transparent); font-family: inherit; font-size: 12px; font-weight: 500; }
+.legal { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--sr-rule); color: var(--sr-ink-soft); font-size: 12px; line-height: 16px; }
+:focus-visible { outline: 3px solid var(--sr-accent); outline-offset: 2px; }

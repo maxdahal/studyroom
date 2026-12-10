@@ -1,0 +1,103 @@
+/* Canvas Flow: deadline reminder banner (shadow root, after widgets.css).
+   Sits above the page content and pushes it down; it never covers Canvas. */
+
+:host { margin: 0 0 24px; }
+
+.alert {
+  --tone: var(--amber-dot);
+  --tone-text: var(--amber);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--cf-shadow-card, 0 10px 30px rgba(24, 20, 14, 0.06));
+  animation: alert-in 260ms var(--ease);
+}
+.alert--late { --tone: var(--red); --tone-text: var(--red-text); }
+.alert--confirm { --tone: var(--cf-emerald, #10b981); --tone-text: var(--text); padding-block: 10px; }
+
+.alert__icon {
+  display: grid; place-items: center; flex: none;
+  width: 34px; height: 34px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+  color: var(--tone-text);
+}
+.alert--confirm .alert__icon { width: 28px; height: 28px; border-radius: 8px; color: var(--cf-emerald, #10b981); }
+
+.alert__body { display: grid; gap: 3px; flex: 1 1 260px; min-width: 0; }
+.alert__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; color: var(--text-2); font-size: 14px; }
+.alert__chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 2px 8px; border-radius: var(--sr-shape-chip, 8px);
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  color: var(--tone-text); font-size: 12px; font-weight: 500; white-space: nowrap;
+}
+.alert__chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tone); }
+.alert__course { color: var(--text-2); font-weight: 500; }
+.alert__when { color: var(--muted); white-space: nowrap; }
+/* No dot separators: spacing alone keeps chip, course and due time apart,
+   and nothing dangles when the line wraps. */
+.alert__title { overflow: hidden; color: var(--text); font-size: 16px; font-weight: 500; line-height: 1.35; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+a.alert__title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.alert__msg { flex: 1 1 260px; min-width: 0; margin: 0; color: var(--text); font-size: 14px; font-weight: 500; }
+
+.alert__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.abtn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 32px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: var(--sr-shape-control, 12px);
+  background: var(--bg); color: var(--text-2);
+  font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+}
+.abtn:hover { border-color: var(--cf-border-focus, var(--outline)); background: var(--hover); color: var(--text); }
+.abtn--primary { border-color: transparent; background: var(--primary); color: var(--on-primary); }
+.abtn--primary:hover { border-color: transparent; background: color-mix(in srgb, var(--on-primary) 10%, var(--primary)); color: var(--on-primary); }
+.abtn--ghost { border-color: transparent; background: transparent; color: var(--muted); }
+.abtn--ghost:hover { border-color: transparent; background: var(--hover); color: var(--text); }
+.abtn--icon { justify-content: center; width: 30px; height: 30px; padding: 0; border-color: transparent; background: transparent; color: var(--text-2); }
+.abtn--icon:hover { background: color-mix(in srgb, var(--tone) 12%, transparent); border-color: transparent; }
+.abtn:disabled { opacity: 0.35; cursor: default; }
+.abtn:disabled:hover { background: transparent; }
+.abtn[aria-expanded="true"] { border-color: var(--muted); background: var(--hover); }
+
+.later-wrap { position: relative; }
+.later {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 60;
+  display: grid; min-width: 190px; padding: 6px;
+  border: 1px solid var(--line); border-radius: var(--sr-shape-control, 12px); background: var(--sr-layer-3, var(--bg));
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.later__item {
+  min-height: 34px; padding: 6px 10px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--text);
+  font-size: 14px; text-align: left; cursor: pointer;
+}
+.later__item:hover, .later__item:focus-visible { background: var(--hover); outline: none; }
+
+.alert__pager { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.alert__pager .abtn--icon:first-child svg { transform: scaleX(-1); }
+.alert__count { min-width: 44px; color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+
+@keyframes alert-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .alert { animation: none; } }
+
+/* Info tone (Canvas's new dashboard banner): accent, not alarm. */
+.alert--info { --tone: var(--primary, #0B57D0); --tone-text: var(--text); }
+
+/* Dismiss (×): top right of the banner, always reachable. */
+.alert { padding-right: 48px; }
+.alert__dismiss { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; }
+.alert--confirm { padding-right: 16px; }
+
+/* Material 3 size scale: 40px pill buttons, 40px icon buttons. */
+.abtn { height: 40px; min-height: 40px; padding: 0 24px; font: 500 14px/20px var(--cf-font, sans-serif); }
+.abtn--icon { width: 40px; padding: 0; }
+.abtn .icon svg { width: 18px; height: 18px; }
+.alert { padding: 16px 56px 16px 16px; gap: 8px 16px; }

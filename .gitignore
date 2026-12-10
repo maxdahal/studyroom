@@ -1,0 +1,7 @@
+node_modules/
+extension/dist/
+extension/tests/shots/
+extension/tests/prof*/
+.impeccable/
+linkedin-assets/
+.DS_Store

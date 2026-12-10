@@ -1,0 +1,5 @@
+node_modules/
+tests/shots/
+tests/prof*/
+dist/
+.DS_Store

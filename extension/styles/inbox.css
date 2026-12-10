@@ -1,0 +1,111 @@
+/* =========================================================
+   Canvas Flow: inbox.css
+   /conversations as a calm two-pane mail view.
+
+   Canvas's current Inbox is React (InstUI). Its markup has stable
+   data-testid hooks but hashed class names, so rules target
+   [data-testid] first and the older .conversations markup second.
+   Paint only: the two-pane layout itself is Canvas's own.
+   ========================================================= */
+
+body.cf-active[data-canvas-page="inbox"] {
+  background: var(--cf-bg-canvas) !important;
+  color: var(--cf-text-primary);
+}
+
+body.cf-active[data-canvas-page="inbox"] :is(#application, #wrapper, #main, .ic-Layout-wrapper, .ic-Layout-contentWrapper, .ic-Layout-contentMain, #content-wrapper, #content) {
+  background: transparent !important;
+}
+
+/* ---------- Left: conversation list ---------- */
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="conversation-list"], [data-testid*="conversationList"], .conversations .messages, #conversations .messages) {
+  border-color: var(--cf-border) !important;
+  background: var(--cf-bg-surface) !important;
+}
+
+body.cf-active[data-canvas-page="inbox"] :is([data-testid="conversationListItem-Item"], [data-testid*="conversationListItem-Item"], .conversations .messages > li, #conversations .messages > li) {
+  margin: 4px 6px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--cf-radius-md) !important;
+  background: transparent !important;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="conversationListItem-Item"], .conversations .messages > li):hover {
+  background: var(--cf-hover) !important;
+}
+
+/* Active thread: 1px border + 4% accent tint */
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="conversationListItem-Item"][aria-current="true"], [data-testid*="conversationListItem-Item"][aria-selected="true"], [data-testid*="conversationListItem-Item"]:has(input[type="checkbox"]:checked), .conversations .messages > li.active, .conversations .messages > li.selected) {
+  border-color: var(--cf-border) !important;
+  background: color-mix(in srgb, var(--cf-accent, #64748b) 4%, var(--cf-bg-surface)) !important;
+}
+
+/* Sender name semi-bold, subject preview muted */
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="conversationListItem-Item"] [data-testid*="author"], .conversations .messages .author) {
+  color: var(--cf-text-primary) !important;
+  font-weight: 500 !important;
+}
+
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="conversationListItem-Item"] [data-testid*="subject"], .conversations .messages .subject) {
+  color: var(--cf-text-primary) !important;
+  font-weight: 500 !important;
+}
+
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="conversationListItem-Item"] [data-testid*="message-preview"], [data-testid*="conversationListItem-Item"] [data-testid*="last-message"], .conversations .messages .summary) {
+  color: var(--cf-text-secondary) !important;
+}
+
+/* Course identity: Canvas names the course on each row; show it as a chip. */
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="conversationListItem-Item"] [data-testid*="context-name"], [data-testid*="conversationListItem-Item"] [data-testid*="course"], .conversations .messages .context) {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--cf-border);
+  border-radius: 8px;
+  background: var(--cf-chip);
+  color: var(--cf-text-secondary) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+/* ---------- Right: reading pane ---------- */
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="message-detail"], [data-testid*="messageDetail"], #message-detail, .message-detail) {
+  border-color: var(--cf-border) !important;
+  background: var(--cf-bg-surface) !important;
+}
+
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="message-detail-item"], [data-testid*="message-body"], .message-detail .message-content, .message-item-view .message-body) {
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+}
+
+/* Reply / Reply all / Archive / Compose buttons as rounded pills. Buttons
+   only: "compose" and "reply" also match Canvas's message windows and their
+   fields, which must keep their own shape. */
+body.cf-active[data-canvas-page="inbox"] :is(button, a, [role="button"]):is([data-testid*="reply"], [data-testid*="archive"], [data-testid*="compose"]):not([role="dialog"] *, [aria-modal="true"] *),
+body.cf-active[data-canvas-page="inbox"] :is(.message-detail-actions .btn, .message-detail-actions button) {
+  border-radius: var(--cf-radius-full) !important;
+}
+
+/* Toolbar */
+body.cf-active[data-canvas-page="inbox"] :is([data-testid*="inbox-header"], [data-testid*="message-actions"], .inbox-header) {
+  border-color: var(--cf-border) !important;
+  background: var(--cf-bg-surface) !important;
+}
+
+/* ---------- Dark: text on the surfaces we painted ---------- */
+body.cf-active.cf-dark[data-canvas-page="inbox"] #content :is([class$="-text"], [class$="-heading"], [class*="-text "], [class*="-heading "], p, li, h1, h2, h3, td, th, label):not([class*="-baseButton"] *, [class*="-badge"] *, [class*="-pill"] *, [role="dialog"] *) {
+  color: var(--cf-text-primary) !important;
+}
+
+body.cf-active.cf-dark[data-canvas-page="inbox"] #content :is([data-testid*="conversationListItem-Item"], [data-testid*="message-detail"]) :is(span, div):not([class*="-baseButton"] *, [class*="-badge"] *) {
+  color: inherit;
+}
+
+body.cf-active.cf-dark[data-canvas-page="inbox"] #content :is(input:not([type="checkbox"], [type="radio"]), textarea, select) {
+  border-color: var(--cf-border) !important;
+  background: var(--cf-bg-surface) !important;
+  color: var(--cf-text-primary) !important;
+}
+
+body.cf-active.cf-dark[data-canvas-page="inbox"] #content .user_content { color: var(--cf-text-primary) !important; }

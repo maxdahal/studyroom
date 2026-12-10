@@ -1,0 +1,421 @@
+/* =========================================================
+   Canvas Flow: tokens.css
+   Design tokens, fonts and global behaviour. Everything is scoped to
+   body.cf-active, so the master switch (which removes that class)
+   returns Canvas to 100% vanilla with no reload.
+
+   Shadow-DOM widgets inherit these custom properties from <body>,
+   so the dialog, week strip, deadlines and capsule theme with the page.
+   ========================================================= */
+
+@font-face { font-family: "CF Roboto Flex"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/roboto-flex.woff2") format("woff2"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "CF Geist"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "CF Instrument Serif"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CF Instrument Serif"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "CF Newsreader"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "CF OpenDyslexic"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/opendyslexic.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "CF OpenDyslexic"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/opendyslexic-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ---------- Base tokens: Material 3 dark ----------
+   Default surfaces are tones of the user's accent (M3 dynamic color):
+   oklch(from accent L C h) picks a tone, chroma is kept low for neutrals.
+   Named themes below (Cozy, OLED, Paper, Sage, Campus, Blossom) replace
+   the base surfaces with their own; the system roles stay accent driven. */
+body.cf-active {
+  /* StudyRoom Desk shapes: index-card corners, not pills. Only things
+     that are truly round (switches, avatars, dots, counts) stay round. */
+  --sr-shape-chip: 8px;      /* chips, tags, status pills */
+  --sr-shape-inner: 9px;     /* a segment inside a 12px track (3px inset) */
+  --sr-shape-control: 12px;  /* buttons, icon buttons, fields, nav items, menus */
+  --sr-shape-card: 16px;     /* cards and panels */
+  --sr-shape-sheet: 24px;    /* dialogs and sheets */
+  --sr-shape-round: 9999px;  /* switches, avatars, dots, counts */
+  --cf-font-sans: "CF Roboto Flex", Roboto, "Segoe UI", system-ui, sans-serif;
+  --cf-font-serif: "CF Instrument Serif", "CF Newsreader", Georgia, serif;
+  --cf-font-mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+  --cf-letter-spacing-tight: 0;
+  --cf-letter-spacing-snug: 0;
+
+  --cf-bg-shell: oklch(from var(--cf-accent, #0B57D0) 0.175 calc(c * 0.06) h);
+  --cf-bg-canvas: oklch(from var(--cf-accent, #0B57D0) 0.175 calc(c * 0.06) h);
+  --cf-bg-card: oklch(from var(--cf-accent, #0B57D0) 0.215 calc(c * 0.07) h);
+  --cf-bg-card-hover: oklch(from var(--cf-accent, #0B57D0) 0.25 calc(c * 0.08) h);
+  --cf-bg-pill: color-mix(in srgb, var(--cf-text-primary) 8%, transparent);
+  --cf-bg-pill-hover: color-mix(in srgb, var(--cf-text-primary) 12%, transparent);
+
+  --cf-border: oklch(from var(--cf-accent, #0B57D0) 0.36 calc(c * 0.06) h);
+  --cf-border-subtle: oklch(from var(--cf-accent, #0B57D0) 0.30 calc(c * 0.05) h);
+  --cf-border-focus: oklch(from var(--cf-accent, #0B57D0) 0.62 calc(c * 0.06) h);
+
+  --cf-text-primary: oklch(from var(--cf-accent, #0B57D0) 0.925 calc(c * 0.04) h);
+  --cf-text-secondary: oklch(from var(--cf-accent, #0B57D0) 0.80 calc(c * 0.07) h);
+  --cf-text-muted: oklch(from var(--cf-accent, #0B57D0) 0.74 calc(c * 0.06) h);
+  --cf-red-text: #F2B8B5;
+  --cf-cta-bg: var(--sr-accent);
+  --cf-cta-fg: var(--sr-on-accent);
+
+  /* Functional colors only: urgency and task state. Never decoration. */
+  --cf-status-urgent: #F2B8B5;
+  --cf-status-warning: #F5C451;
+  --cf-status-success: #6DD58C;
+  --cf-status-badge-bg: #8C1D18;
+  --cf-status-urgent-bg: rgba(242, 184, 181, 0.16);
+  --cf-status-warning-bg: rgba(245, 196, 81, 0.16);
+  --cf-status-success-bg: rgba(109, 213, 140, 0.16);
+
+  --cf-nav-width-expanded: 0px;
+  --cf-nav-width-docked: 0px;
+  --cf-course-nav-width: 224px;
+  --cf-drawer-width: 900px;
+  --cf-bar-h: 64px;
+  /* Active page: M3 active indicator (secondary container) */
+  --cf-active-bg: var(--sr-picked);
+  --cf-active-ring: none;
+  --cf-active-ink: var(--sr-on-picked);
+  --cf-rail-w: 0px;
+  --cf-sidebar-width: 288px;
+  /* M3 shape scale: extra small 4, small 8, medium 12, large 16, extra large 28 */
+  --cf-radius-sm: 8px;
+  --cf-radius-md: 12px;
+  --cf-radius-lg: 16px;
+  --cf-radius-full: 9999px;
+  --cf-ease: cubic-bezier(0.2, 0, 0, 1);
+  --cf-transition: 150ms var(--cf-ease);
+  --cf-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --cf-shadow-floating: 0 4px 4px rgba(0, 0, 0, 0.30), 0 8px 12px 6px rgba(0, 0, 0, 0.15);
+
+  /* Older names, still used by the widgets */
+  --cf-bg-nav: var(--cf-bg-shell);
+  --cf-bg-surface: var(--cf-bg-card);
+  --cf-bg-surface-hover: var(--cf-bg-card-hover);
+  --cf-hover: var(--cf-bg-pill);
+  --cf-chip: var(--cf-bg-pill);
+  --cf-glass: var(--cf-bg-card);
+  --cf-red: var(--cf-status-urgent);
+  --cf-red-soft: var(--cf-status-urgent-bg);
+  --cf-amber: #F5C451;
+  --cf-amber-dot: var(--cf-status-warning);
+  --cf-emerald: #6DD58C;
+  --cf-emerald-dot: var(--cf-status-success);
+  --cf-emerald-soft: var(--cf-status-success-bg);
+
+  /* --cf-font and --cf-accent are set on <body> by core.js */
+  --cf-ring: var(--sr-accent);
+  --cf-accent-soft: color-mix(in srgb, var(--sr-accent) 16%, transparent);
+  --cf-surface-hover: var(--cf-bg-card-hover);
+  --cf-urgent: var(--cf-status-urgent);
+  --cf-impending: var(--cf-status-warning);
+  --cf-success: var(--cf-status-success);
+  color-scheme: dark;
+}
+
+/* ---------- Material 3 light (accent-tinted surfaces) ---------- */
+body.cf-active.cf-theme-light {
+  --cf-bg-shell: oklch(from var(--cf-accent, #0B57D0) 0.975 calc(c * 0.06) h);
+  --cf-bg-canvas: oklch(from var(--cf-accent, #0B57D0) 0.975 calc(c * 0.06) h);
+  --cf-bg-card: oklch(from var(--cf-accent, #0B57D0) 0.995 calc(c * 0.02) h);
+  --cf-bg-card-hover: oklch(from var(--cf-accent, #0B57D0) 0.945 calc(c * 0.08) h);
+  --cf-bg-pill: color-mix(in srgb, var(--cf-text-primary) 6%, transparent);
+  --cf-bg-pill-hover: color-mix(in srgb, var(--cf-text-primary) 10%, transparent);
+  --cf-border: oklch(from var(--cf-accent, #0B57D0) 0.87 calc(c * 0.06) h);
+  --cf-border-subtle: oklch(from var(--cf-accent, #0B57D0) 0.91 calc(c * 0.05) h);
+  --cf-border-focus: oklch(from var(--cf-accent, #0B57D0) 0.58 calc(c * 0.07) h);
+  --cf-text-primary: oklch(from var(--cf-accent, #0B57D0) 0.22 calc(c * 0.05) h);
+  --cf-text-secondary: oklch(from var(--cf-accent, #0B57D0) 0.42 calc(c * 0.08) h);
+  --cf-text-muted: oklch(from var(--cf-accent, #0B57D0) 0.47 calc(c * 0.07) h);
+  --cf-red-text: #B3261E;
+  --cf-status-urgent: #B3261E;
+  --cf-status-warning: #8A5100;
+  --cf-status-success: #146C2E;
+  --cf-status-badge-bg: #B3261E;
+  --cf-status-urgent-bg: #F9DEDC;
+  --cf-status-warning-bg: #FFDDB3;
+  --cf-status-success-bg: #C4EED0;
+  --cf-amber: #8A5100;
+  --cf-emerald: #146C2E;
+  --cf-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --cf-shadow-floating: 0 4px 4px rgba(0, 0, 0, 0.18), 0 8px 12px 6px rgba(0, 0, 0, 0.10);
+  color-scheme: light;
+}
+
+/* ---------- Campus Blue ----------
+   Light theme with a sky-blue tint and deep-navy ink, in the spirit of a
+   Carolina campus. Not any school's official palette; Canvas Flow isn't
+   affiliated with any school. Layered on the Clean Light tokens. */
+body.cf-active.cf-theme-campus {
+  --cf-bg-shell: #EAF2FA;
+  --cf-bg-canvas: #F6FAFD;
+  --cf-bg-card: #FAFCFE;
+  --cf-bg-card-hover: #EEF5FB;
+  --cf-bg-pill: rgba(31, 66, 110, 0.07);
+  --cf-bg-pill-hover: rgba(31, 66, 110, 0.12);
+  --cf-border: #D5E3F0;
+  --cf-border-subtle: #E4EDF6;
+  --cf-border-focus: #8FB4D6;
+  --cf-text-primary: #15243F;
+  --cf-text-secondary: #4A5B75;
+  --cf-text-muted: #56677F;
+}
+
+/* ---------- Blossom: light with a soft pink tint ---------- */
+body.cf-active.cf-theme-blossom {
+  --cf-bg-shell: #FCEEF3;
+  --cf-bg-canvas: #FFF7FA;
+  --cf-bg-card: #FFFAFC;
+  --cf-bg-card-hover: #FDF0F5;
+  --cf-bg-pill: rgba(120, 40, 80, 0.06);
+  --cf-bg-pill-hover: rgba(120, 40, 80, 0.11);
+  --cf-border: #F2D6E1;
+  --cf-border-subtle: #F7E4EB;
+  --cf-border-focus: #E9A6C1;
+  --cf-text-primary: #3A1F2D;
+  --cf-text-secondary: #6E4A5C;
+  --cf-text-muted: #7A5A6A;
+}
+
+/* ---------- OLED Black ---------- */
+body.cf-active.cf-theme-oled {
+  --cf-bg-shell: #000000;
+  --cf-bg-canvas: #000000;
+  --cf-bg-card: #0A0A0A;
+  --cf-bg-card-hover: #141414;
+  --cf-text-secondary: #A0A0A8;
+  --cf-border: #1F1F1F;
+  --cf-border-subtle: #141414;
+  --cf-border-focus: #333333;
+  --cf-text-primary: #FAFAFA;
+}
+
+/* ---------- Cozy Dark: warm espresso desk ---------- */
+body.cf-active.cf-theme-cozy {
+  --cf-bg-shell: #171412;
+  --cf-bg-canvas: #120F0D;
+  --cf-bg-card: #1E1A17;
+  --cf-bg-card-hover: #28221E;
+  --cf-bg-pill: rgba(243, 236, 228, 0.08);
+  --cf-bg-pill-hover: rgba(243, 236, 228, 0.13);
+  --cf-border: #332B25;
+  --cf-border-subtle: #251F1B;
+  --cf-border-focus: #57493E;
+  --cf-text-primary: #F3ECE4;
+  --cf-text-secondary: #C4B7AA;
+  --cf-text-muted: #A49689;        /* ≥4.5:1 on #1E1A17 and #28221E */
+}
+
+/* ---------- Warm Paper: dim parchment ----------
+   Between light and dark: a mid-tone warm page (about 20% less bright than
+   Light) with dark brown ink. Text 11-13:1, secondary 6.9:1+, muted 5.6:1+. */
+body.cf-active.cf-theme-paper {
+  --cf-bg-shell: #E4D6BE;
+  --cf-bg-canvas: #E9DDC8;
+  --cf-bg-card: #EFE5D2;
+  --cf-bg-card-hover: #E2D3BA;
+  --cf-bg-pill: rgba(42, 30, 19, 0.07);
+  --cf-bg-pill-hover: rgba(42, 30, 19, 0.12);
+  --cf-border: #D2C0A2;
+  --cf-border-subtle: #DCCCB2;
+  --cf-border-focus: #A38A66;
+  --cf-text-primary: #2A1E13;
+  --cf-text-secondary: #4E3F31;
+  --cf-text-muted: #5C4B3B;        /* ≥5.6:1 on every paper surface */
+}
+
+/* ---------- Sage: calm botanical desk ---------- */
+body.cf-active.cf-theme-sage {
+  --cf-bg-shell: #EAF1EC;
+  --cf-bg-canvas: #F5F9F6;
+  --cf-bg-card: #FAFCFB;
+  --cf-bg-card-hover: #E7F0EA;
+  --cf-bg-pill: rgba(27, 45, 34, 0.06);
+  --cf-bg-pill-hover: rgba(27, 45, 34, 0.11);
+  --cf-border: #CFE0D4;
+  --cf-border-subtle: #E1ECE4;
+  --cf-border-focus: #8DB29A;
+  --cf-text-primary: #1B2D22;
+  --cf-text-secondary: #485E50;
+  --cf-text-muted: #536B5C;        /* ≥4.5:1 on #FAFCFB and #E7F0EA */
+}
+
+/* =========================================================
+   StudyRoom design system: Material 3 roles. One layer every surface
+   draws from. Surfaces come from each theme's base colors above; color
+   roles come from the accent as M3 tones (dark: primary tone 80,
+   light: primary tone 40). See DESIGN.md.
+   ========================================================= */
+body.cf-active {
+  --sr-desk: var(--cf-bg-shell);
+  --sr-layer-0: color-mix(in srgb, #000 22%, var(--cf-bg-shell));
+  --sr-layer-1: color-mix(in srgb, var(--cf-text-primary) 3%, var(--cf-bg-shell));
+  --sr-layer-2: color-mix(in srgb, var(--cf-text-primary) 5.5%, var(--cf-bg-shell));
+  --sr-layer-3: color-mix(in srgb, var(--cf-text-primary) 8.5%, var(--cf-bg-shell));
+  --sr-layer-4: color-mix(in srgb, var(--cf-text-primary) 12%, var(--cf-bg-shell));
+  --sr-ink: var(--cf-text-primary);
+  --sr-ink-soft: var(--cf-text-secondary);
+  --sr-edge: color-mix(in srgb, var(--cf-text-primary) 45%, var(--cf-bg-shell));
+  --sr-rule: color-mix(in srgb, var(--cf-text-primary) 16%, var(--cf-bg-shell));
+
+  --sr-accent: oklch(from var(--cf-accent, #0B57D0) 0.80 min(c, 0.13) h);
+  --sr-on-accent: oklch(from var(--cf-accent, #0B57D0) 0.30 min(c, 0.13) h);
+  --sr-accent-wash: oklch(from var(--cf-accent, #0B57D0) 0.38 min(c, 0.14) h);
+  --sr-on-accent-wash: oklch(from var(--cf-accent, #0B57D0) 0.92 calc(c * 0.35) h);
+  --sr-picked: oklch(from var(--cf-accent, #0B57D0) 0.36 calc(c * 0.32) h);
+  --sr-on-picked: oklch(from var(--cf-accent, #0B57D0) 0.91 calc(c * 0.25) h);
+  --sr-danger: var(--cf-red-text);
+  --sr-danger-wash: #8C1D18;
+  --sr-on-danger-wash: #F9DEDC;
+  --sr-ok: var(--cf-status-success);
+  --sr-warn: var(--cf-status-warning);
+
+  /* Inverse: snackbars sit on the opposite tone of the page. */
+  --sr-toast: oklch(from var(--cf-accent, #0B57D0) 0.92 calc(c * 0.04) h);
+  --sr-on-toast: oklch(from var(--cf-accent, #0B57D0) 0.26 calc(c * 0.05) h);
+  --sr-toast-accent: oklch(from var(--cf-accent, #0B57D0) 0.48 min(c, 0.19) h);
+
+  /* State layers: a wash of the content color over any surface. */
+  --sr-state-hover: 8%;
+  --sr-state-focus: 10%;
+  --sr-state-pressed: 10%;
+
+  /* Shape scale (M3) */
+  --sr-shape-xs: 4px;
+
+  /* Type scale (M3, Roboto Flex). Body sits at 450 rather than 400: the
+     user finds 400 too thin. Titles and labels are 500, as in M3. */
+  --sr-type-headline-size: 28px;
+  --sr-type-headline-s: 500 24px/32px var(--cf-font, var(--cf-font-sans));
+  --sr-type-title-l: 500 22px/28px var(--cf-font, var(--cf-font-sans));
+  --sr-type-title-m: 500 16px/24px var(--cf-font, var(--cf-font-sans));
+  --sr-type-title-s: 500 14px/20px var(--cf-font, var(--cf-font-sans));
+  --sr-type-body-l: 450 16px/24px var(--cf-font, var(--cf-font-sans));
+  --sr-type-body-m: 450 14px/20px var(--cf-font, var(--cf-font-sans));
+  --sr-type-body-s: 450 14px/20px var(--cf-font, var(--cf-font-sans));
+  --sr-type-label-l: 500 14px/20px var(--cf-font, var(--cf-font-sans));
+  --sr-type-label-m: 500 12px/16px var(--cf-font, var(--cf-font-sans));
+
+  /* Elevation (M3 levels 1-3) */
+  --sr-lift-1: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --sr-lift-2: 0 1px 2px rgba(0, 0, 0, 0.30), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --sr-lift-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.30);
+
+  /* Motion (M3 standard / emphasized decelerate) */
+  --sr-ease: cubic-bezier(0.2, 0, 0, 1);
+  --sr-ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --sr-dur-short: 150ms;
+  --sr-dur-medium: 250ms;
+}
+/* Light themes: primary at tone 40, lighter containers. */
+body.cf-active.cf-theme-light {
+  --sr-layer-0: var(--cf-bg-card);
+  --sr-layer-1: color-mix(in srgb, var(--cf-text-primary) 2.5%, var(--cf-bg-canvas));
+  --sr-layer-2: color-mix(in srgb, var(--cf-text-primary) 4.5%, var(--cf-bg-canvas));
+  --sr-layer-3: color-mix(in srgb, var(--cf-text-primary) 7%, var(--cf-bg-canvas));
+  --sr-layer-4: color-mix(in srgb, var(--cf-text-primary) 10%, var(--cf-bg-canvas));
+  --sr-edge: color-mix(in srgb, var(--cf-text-primary) 52%, var(--cf-bg-shell));
+  --sr-rule: color-mix(in srgb, var(--cf-text-primary) 17%, var(--cf-bg-shell));
+  --sr-accent: oklch(from var(--cf-accent, #0B57D0) 0.50 min(c, 0.20) h);
+  --sr-on-accent: #FFFFFF;
+  --sr-accent-wash: oklch(from var(--cf-accent, #0B57D0) 0.91 calc(c * 0.30) h);
+  --sr-on-accent-wash: oklch(from var(--cf-accent, #0B57D0) 0.28 min(c, 0.12) h);
+  --sr-picked: oklch(from var(--cf-accent, #0B57D0) 0.905 calc(c * 0.24) h);
+  --sr-on-picked: oklch(from var(--cf-accent, #0B57D0) 0.26 calc(c * 0.40) h);
+  --sr-danger-wash: #F9DEDC;
+  --sr-on-danger-wash: #410E0B;
+  --sr-toast: oklch(from var(--cf-accent, #0B57D0) 0.30 calc(c * 0.05) h);
+  --sr-on-toast: oklch(from var(--cf-accent, #0B57D0) 0.95 calc(c * 0.04) h);
+  --sr-toast-accent: oklch(from var(--cf-accent, #0B57D0) 0.80 min(c, 0.13) h);
+}
+
+/* ---------- Monochrome accent ----------
+   Chroma 0, so the tone formulas above already give neutral roles. Mono
+   only swaps primary for near-white (dark) or near-black (light) ink. */
+body.cf-active.cf-accent-mono {
+  --sr-accent: #E6E6E8;
+  --sr-on-accent: #1B1B1D;
+}
+body.cf-active.cf-theme-light.cf-accent-mono {
+  --sr-accent: #1B1B1D;
+  --sr-on-accent: #FFFFFF;
+}
+
+/* ---------- Solid accent style ----------
+   Active nav and status items take a primary fill instead of the M3
+   secondary-container indicator. */
+body.cf-active.cf-accent-solid {
+  --cf-active-bg: var(--sr-accent);
+  --cf-active-ring: none;
+  --cf-active-ink: var(--sr-on-accent);
+  --sr-picked: var(--sr-layer-4);
+  --sr-on-picked: var(--cf-text-primary);
+}
+
+/* ---------- Typography ----------
+   The chosen font on every part of Canvas: the page, menus, trays, pop-ups
+   and dialogs (InstUI mounts those outside #application), except icon fonts,
+   code and math. "Canvas default" leaves Canvas's own font alone. */
+body.cf-active:not(.cf-font-canvas),
+body.cf-active:not(.cf-font-canvas) *:not(i, [class^="icon-"], [class*=" icon-"], [class*="-icon"], code, pre, kbd, samp, .MathJax, .MathJax *, mjx-container, mjx-container *, math, math *, .fa, [class*="fa-"], .katex, .katex *) {
+  font-family: var(--cf-font) !important;
+}
+
+body.cf-active {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* OpenDyslexic reads best with a little more air. */
+body.cf-active.cf-dyslexic :is(.user_content, .ic-RichContent, #content p, #content li) {
+  line-height: 1.7 !important;
+  word-spacing: 0.08em;
+}
+
+/* ---------- Reading text size & line spacing ----------
+   Scoped to readable course & page copy so nav rails, toolbars and icons keep
+   their geometry. Default leaves Canvas's own type scale untouched. */
+body.cf-active.cf-size-small { --cf-read-size: 14px; }
+body.cf-active.cf-size-large { --cf-read-size: 17.5px; }
+body.cf-active.cf-size-xlarge { --cf-read-size: 19.5px; }
+body.cf-active:is(.cf-size-small, .cf-size-large, .cf-size-xlarge) :is(.user_content, .show-content.user_content, .ic-RichContent, .discussion-entry .message, #assignment_show .description) {
+  font-size: var(--cf-read-size) !important;
+}
+body.cf-active:is(.cf-size-small, .cf-size-large, .cf-size-xlarge) :is(.user_content, .show-content.user_content, .ic-RichContent, .discussion-entry .message, #assignment_show .description) :is(p, li, td, th, blockquote, dd) {
+  font-size: inherit !important;
+}
+
+body.cf-active.cf-space-compact { --cf-read-leading: 1.42; --cf-read-gap: 0.55em; }
+body.cf-active.cf-space-relaxed { --cf-read-leading: 1.85; --cf-read-gap: 1.15em; }
+body.cf-active:is(.cf-space-compact, .cf-space-relaxed) :is(.user_content, .show-content.user_content, .ic-RichContent, .discussion-entry .message, #assignment_show .description) :is(p, li, blockquote, dd) {
+  line-height: var(--cf-read-leading) !important;
+}
+body.cf-active:is(.cf-space-compact, .cf-space-relaxed) :is(.user_content, .show-content.user_content, .ic-RichContent, .discussion-entry .message, #assignment_show .description) p + p {
+  margin-top: var(--cf-read-gap) !important;
+}
+
+/* ---------- Focus ring (accent swatch) ---------- */
+body.cf-active :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--cf-ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---------- Bionic reading anchors ---------- */
+body.cf-active .cf-bionic__a { font-weight: 600; }
+
+/* ---------- Reduced motion ---------- */
+body.cf-active.cf-reduce-motion *,
+body.cf-active.cf-reduce-motion *::before,
+body.cf-active.cf-reduce-motion *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Contrast guard (content/contrast-guard.js) ----------
+   White / light-grey panels Canvas renders in dark themes, and text that
+   ends up below 3:1 on them, found from the rendered page. */
+body.cf-active.cf-dark [data-cf-surface] {
+  border-color: var(--cf-border) !important;
+  background-color: var(--cf-bg-card) !important;
+  color: var(--cf-text-primary) !important;
+}
+body.cf-active.cf-dark [data-cf-ink] { color: var(--cf-text-primary) !important; }
+body.cf-active.cf-dark [data-cf-ink="link"] { color: var(--sr-accent) !important; }

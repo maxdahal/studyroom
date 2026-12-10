@@ -1,0 +1,84 @@
+/* Canvas Flow: Widgets dialog (shadow root, after drawer.css, whose tokens,
+   switches, buttons and close button it reuses). Two groups of tiles, each
+   with an icon, title, one-line description and a switch on the right. */
+
+:host(#cf-widgets) { position: fixed; z-index: 2147483000; }
+
+.wd-dlg {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(760px, calc(100vh - 48px));
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--outline-v, var(--line));
+  border-radius: var(--sr-shape-sheet, 28px);
+  background: var(--sr-desk, var(--bg));
+  color: var(--text);
+  box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.6);
+}
+.wd-dlg::backdrop { background: rgba(8, 6, 4, 0.6); }
+.wd-dlg[open] { animation: wd-in 220ms var(--sr-ease-out, cubic-bezier(0, 0, 0, 1)); }
+@keyframes wd-in { from { opacity: 0; transform: translateY(8px) scale(0.99); } }
+@media (prefers-reduced-motion: reduce) { .wd-dlg[open] { animation: none; } }
+
+.wd { display: grid; gap: 16px; padding: 22px 22px 20px; }
+.wd__head { display: flex; align-items: center; gap: 12px; }
+.wd__head > div { flex: 1; min-width: 0; }
+
+.wd__h { margin: 0; font-family: var(--cf-font-serif, Georgia, serif); font-size: 26px; font-weight: 500; letter-spacing: 0; }
+
+.wd__group { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--outline-v, var(--line)); border-radius: var(--sr-shape-card, 16px); background: var(--raised, var(--card)); }
+.wd__ghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px; }
+.wd__ghead h3 { margin: 0; font-size: 14px; font-weight: 500; }
+.wd__chip { padding: 3px 8px; border-radius: var(--sr-shape-chip, 8px); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text-2); font-size: 11px; font-weight: 500; white-space: nowrap; }
+
+.wd__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.wd__item { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 10px 8px 8px; border-radius: var(--sr-shape-control, 12px); background: var(--high, color-mix(in srgb, var(--text) 4%, transparent)); }
+.wd__icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 12px; background: color-mix(in srgb, var(--primary, var(--text)) 12%, transparent); color: var(--primary, var(--text)); }
+.wd__text { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.wd__title { color: var(--text); font-size: 14px; font-weight: 500; }
+.wd__desc { color: var(--text-2); font-size: 12px; line-height: 1.35; }
+.wd__note { color: var(--muted); font-size: 12px; font-style: italic; }
+.wd__item .onoff { flex: none; }
+.wd__fold { display: inline-flex; align-items: center; gap: 8px; flex: none; color: var(--text-2); font-size: 12px; font-weight: 500; white-space: nowrap; }
+
+.wd__foot { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding-top: 4px; }
+.wd__status { flex: 1; margin: 0; color: var(--text-2); font-size: 14px; }
+.wd__foot .btn[disabled] { opacity: 0.45; cursor: default; }
+
+/* Simple settings look (matches the settings drawer): plain header, no
+   cards, hairline rows, quiet icons. */
+.wd-dlg { border-radius: 28px; background: var(--cf-bg-card, var(--card)); box-shadow: var(--cf-shadow-floating, 0 24px 64px -20px rgba(0, 0, 0, 0.5)); }
+.wd { gap: 20px; padding: 0 0 20px; }
+.wd__head { padding: 14px 16px 14px 24px; border-bottom: 1px solid var(--line); }
+
+.wd__h { font-family: var(--cf-font, system-ui, sans-serif); font-size: 16px; font-weight: 500; letter-spacing: 0; }
+
+.wd .close { border: 0; }
+.wd__group { gap: 2px; padding: 0 24px; border: 0; border-radius: 0; background: transparent; }
+.wd__ghead { padding: 0 0 4px; }
+.wd__ghead h3 { font-size: 16px; font-weight: 500; }
+.wd__chip { padding: 0; background: none; color: var(--muted); font-size: 12px; font-weight: 500; }
+.wd__list { gap: 0; }
+.wd__item { min-height: 0; padding: 12px 0; border-radius: 0; background: transparent; }
+.wd__item + .wd__item { border-top: 1px solid var(--line); }
+.wd__icon { width: 20px; height: 20px; border-radius: 0; background: none; color: var(--text-2); }
+.wd__title { font-size: 14px; font-weight: 500; }
+.wd__desc { color: var(--muted); font-size: 14px; }
+.wd__foot { padding-top: 12px; }
+.wd-dlg:focus { outline: none; }
+
+/* Warning zone: Canvas's new dashboard replaces Flow's whole dashboard. */
+.wd__zone { margin: 4px 24px 0; padding: 18px; border: 1px solid color-mix(in srgb, var(--cf-amber, #f59e0b) 45%, var(--line)); border-radius: 16px; background: color-mix(in srgb, var(--cf-amber, #f59e0b) 6%, transparent); }
+.wd__zone .wd__ghead h3 { display: inline-flex; align-items: center; gap: 8px; }
+.wd__zone .wd__ghead h3 .icon { color: var(--cf-amber, #f59e0b); }
+.wd__chip--warn { color: color-mix(in srgb, var(--cf-amber, #f59e0b) 75%, var(--text)); font-weight: 500; }
+.wd__warn-text { margin: 4px 0 12px; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.wd__back { justify-self: start; margin-bottom: 8px; }
+.wd__zone > .btn { justify-self: start; }
+.wd__danger { border-color: color-mix(in srgb, var(--cf-amber, #f59e0b) 60%, var(--line)); color: var(--text); }
+.wd__danger--solid { border-color: transparent; background: var(--cf-amber, #f59e0b); color: #1c1917; }
+.wd__danger--solid:hover { background: color-mix(in srgb, #000 8%, var(--cf-amber, #f59e0b)); }
+.wd__confirm { display: grid; gap: 8px; }
+.wd__confirm p { margin: 0; color: var(--text); font-size: 14px; font-weight: 500; }
+.wd__confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wd__zone .wd__item .wd__icon { color: var(--muted); }

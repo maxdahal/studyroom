@@ -1,0 +1,87 @@
+/* StudyRoom: shared controls, Material 3. Loaded into every shadow root that
+   has them (settings, widgets dialog, top bar, Let's study pop-up) and the
+   popup.
+
+   .onoff  = M3 switch. 52×32 track; off: outlined track and a small outline
+             thumb, on: primary track and a large on-primary thumb with a
+             check. One look for every on/off in StudyRoom.
+   .pick   = M3 segmented button for a choice between a few things
+             (Light | Dark). The selected segment fills with the secondary
+             container and shows a check. */
+
+.onoff {
+  position: relative;
+  display: inline-block; flex: none; align-self: center;
+  width: 52px; height: 32px; padding: 0; box-sizing: border-box;
+  border: 2px solid var(--sr-edge, #79747e);
+  border-radius: 9999px;
+  background: var(--sr-layer-4, #e6e0e9);
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.onoff > [data-on], .onoff > [data-off] { display: none; }
+.onoff__thumb {
+  position: absolute; top: 50%; left: 6px;
+  display: grid; place-items: center;
+  width: 16px; height: 16px; border-radius: 9999px;
+  background: var(--sr-edge, #79747e);
+  color: transparent;
+  transform: translateY(-50%);
+  transition: left 250ms cubic-bezier(0.2, 0, 0, 1), width 250ms cubic-bezier(0.2, 0, 0, 1), height 250ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease;
+}
+/* Material Symbols are filled shapes on a 960-unit grid: fill them. (A stroke
+   there is ~0.04px wide, which left only a faint sliver of the tick.) */
+.onoff__thumb svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+/* State layer: a soft halo around the thumb on hover, focus and press. */
+.onoff__thumb::before {
+  content: ""; position: absolute; inset: -12px; border-radius: 9999px;
+  background: var(--sr-ink, #1d1b20); opacity: 0;
+  transition: opacity 150ms ease;
+}
+.onoff:hover .onoff__thumb::before { opacity: 0.08; }
+.onoff:active .onoff__thumb::before { opacity: 0.1; }
+.onoff[aria-checked="true"] {
+  border-color: var(--sr-accent, #0b57d0);
+  background: var(--sr-accent, #0b57d0);
+}
+.onoff[aria-checked="true"] .onoff__thumb {
+  left: 22px; width: 24px; height: 24px;
+  background: var(--sr-on-accent, #fff);
+  /* The tick uses the track colour: thumb (on-primary) vs primary always
+     contrasts, whatever the theme or accent. on-primary-container is pale
+     in some themes and made the tick vanish. */
+  color: var(--sr-accent, #0b57d0);
+}
+.onoff[aria-checked="true"] .onoff__thumb::before { background: var(--sr-accent, #0b57d0); }
+.onoff:active .onoff__thumb { width: 28px; height: 28px; left: 2px; }
+.onoff[aria-checked="true"]:active .onoff__thumb { left: 20px; }
+.onoff:focus-visible, .pick__opt:focus-visible {
+  outline: 3px solid var(--sr-accent, #0b57d0); outline-offset: 2px;
+}
+.onoff:disabled { opacity: 0.38; cursor: default; }
+.onoff:disabled .onoff__thumb::before { display: none; }
+
+/* Segmented button */
+.pick {
+  display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; flex: none;
+  padding: 0; gap: 0; box-sizing: border-box;
+  border: 1px solid var(--sr-edge, #79747e);
+  border-radius: var(--sr-shape-control, 12px); overflow: hidden;
+  background: transparent;
+}
+.pick__opt {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 48px; height: 38px; padding: 0 14px; border: 0; border-radius: 0;
+  background: transparent; color: var(--sr-ink, #1d1b20);
+  font: 500 14px/20px var(--cf-font, "CF Roboto Flex", Roboto, system-ui, sans-serif);
+  letter-spacing: 0.01em; cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms ease;
+}
+.pick__opt + .pick__opt { border-left: 1px solid var(--sr-edge, #79747e); }
+.pick__opt:hover { background: color-mix(in srgb, var(--sr-ink, #1d1b20) 8%, transparent); }
+/* Modern: secondary container. Solid accent style: primary (tokens.css). */
+.pick__opt[aria-pressed="true"] {
+  background: var(--cf-active-bg, var(--sr-picked, #c2e7ff));
+  color: var(--cf-active-ink, var(--sr-on-picked, #001d35));
+}
+@media (prefers-reduced-motion: reduce) { .onoff, .onoff__thumb, .pick__opt { transition: none; } }

@@ -1,0 +1,247 @@
+/* StudyRoom: non-skippable centered first-run welcome dialog & 6-step spotlight tour.
+   Inherits --sr-* tokens from body.cf-active. */
+
+:host {
+  all: initial;
+  font-family: var(--cf-font, -apple-system, BlinkMacSystemFont, sans-serif);
+  color: var(--sr-ink, #f3f0eb);
+  --bg: var(--cf-bg-card, #1e1c19);
+  --card: var(--cf-bg-canvas, #151412);
+  --text: var(--sr-ink, #f3efe9);
+  --text-2: var(--sr-ink-soft, #a8a197);
+  --line: var(--sr-rule, rgba(243, 239, 233, 0.1));
+  --outline: var(--sr-edge, rgba(243, 239, 233, 0.22));
+  --primary: var(--sr-accent, #c25414);
+  --on-primary: var(--sr-on-accent, #faf7f2);
+  --hover: color-mix(in srgb, var(--text) 8%, transparent);
+  --ring: var(--primary);
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+.icon { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.icon svg { display: block; }
+
+/* ---------- Centered non-skippable first-run welcome dialog ---------- */
+
+.tp-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+}
+.tp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 6, 4, 0.64);
+  pointer-events: auto;
+  animation: tp-fade 220ms var(--ease) both;
+}
+
+.tp {
+  position: fixed;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  display: grid;
+  gap: 18px;
+  width: min(444px, calc(100vw - 32px));
+  padding: 24px 26px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.72);
+  animation: tp-modal-in 260ms var(--ease) both;
+  overflow: visible;
+}
+.tp::backdrop { background: transparent; pointer-events: none; }
+.tp.is-nudge { animation: tp-modal-nudge 320ms var(--ease) both; }
+
+@keyframes tp-fade { from { opacity: 0; } }
+@keyframes tp-modal-in {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes tp-modal-nudge {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  35% { transform: translate(-50%, -50%) scale(1.022); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes tp-beat {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tp__head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.tp__mark {
+  display: grid; place-items: center; flex: none;
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--primary); color: var(--on-primary);
+}
+.sr-mark { display: inline-flex; align-items: baseline; font: 500 18px/1 var(--sans); letter-spacing: 0; transform: translateY(-1px); }
+.sr-dot { color: #e06b24; }
+.tp__mark svg { fill: currentColor; stroke: none; }
+.tp__title { margin: 0; font-size: 19px; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
+
+/* Fixed-height centered stage: shows ONE plain-English reassurance beat at a time
+   with zero height jump between slides. */
+.tp__stage {
+  display: grid;
+  place-items: center;
+  min-height: 148px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  text-align: center;
+}
+.tp__beat {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  animation: tp-beat 340ms var(--ease) both;
+}
+.tp__ic {
+  display: grid; place-items: center; flex: none;
+  width: 36px; height: 36px; margin-bottom: 2px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--primary);
+}
+.tp__label { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: 0; color: var(--text); }
+.tp__sub { margin: 0; max-width: 340px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+
+.tp__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+.tp__dots { display: flex; align-items: center; gap: 6px; }
+.tp__dot {
+  width: 7px; height: 7px; padding: 0; border: 0; border-radius: 9999px;
+  background: var(--line); cursor: default;
+  transition: width 220ms var(--ease), background-color 220ms var(--ease);
+}
+.tp__dot.is-on { width: 20px; background: var(--primary); }
+
+.tp__btns { display: flex; align-items: center; gap: 8px; }
+.tp__start {
+  height: 36px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+.tp__back {
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.tp__x {
+  display: grid; place-items: center; flex: none;
+  width: 26px; height: 26px; padding: 0;
+  border: 0; border-radius: var(--sr-shape-control, 12px);
+  background: transparent; color: var(--text-2); cursor: pointer;
+}
+.tp__x:hover { background: var(--hover); color: var(--text); }
+.tp__x:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+/* ---------- Shared tour buttons ---------- */
+
+.tbtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 32px; padding: 0 14px;
+  border: 1px solid transparent; border-radius: var(--sr-shape-control, 12px);
+  font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  transition: background-color 140ms var(--ease), border-color 140ms var(--ease), opacity 140ms var(--ease);
+}
+.tbtn[hidden] { display: none; }
+.tbtn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.tbtn--primary { background: var(--primary); color: var(--on-primary); }
+.tbtn--primary:hover:not(:disabled) { opacity: 0.92; }
+.tbtn--ghost { background: transparent; border-color: var(--line); color: var(--text-2); }
+.tbtn--ghost:hover { background: var(--hover); color: var(--text); border-color: var(--outline); }
+
+/* ---------- Step-by-Step Spotlight Tour ---------- */
+
+.tour { position: fixed; inset: 0; z-index: 2147483645; pointer-events: none; }
+
+/* Full-screen click catcher: clicking outside the tour card never quits. */
+.tour__block {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+  background: transparent;
+  cursor: default;
+}
+
+.tour__spot {
+  position: fixed;
+  border-radius: 16px;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 0 9999px rgba(8, 6, 4, 0.58), 0 0 0 4px color-mix(in srgb, var(--primary) 30%, transparent);
+  pointer-events: none;
+  transition: left 200ms var(--ease), top 200ms var(--ease), width 200ms var(--ease), height 200ms var(--ease);
+}
+.tour__spot.is-center {
+  inset: 0; border: 0; border-radius: 0;
+  box-shadow: none; background: rgba(8, 6, 4, 0.58);
+}
+
+@keyframes tp-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes tour-nudge {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+
+.tour__card {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  pointer-events: auto;
+  display: grid;
+  gap: 10px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.68);
+  animation: tp-in 180ms var(--ease) both;
+  overflow: visible;
+}
+.tour__card::backdrop { background: transparent; pointer-events: none; }
+.tour__card.is-nudge { animation: tour-nudge 320ms var(--ease) both; }
+
+.tour__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tour__count {
+  color: var(--primary);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.01em; text-transform: none;
+}
+.tour__title { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: 0; }
+.tour__body { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+
+.tour__foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.tour__dots { display: flex; align-items: center; gap: 5px; flex: none; }
+.tour__dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--line); transition: width 160ms var(--ease), background-color 160ms var(--ease); }
+.tour__dot.is-on { width: 16px; background: var(--primary); }
+.tour__btns { display: flex; align-items: center; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tp, .tp-backdrop, .tp__beat, .tour__card, .tour__card.is-nudge, .tp.is-nudge {
+    animation: none;
+    opacity: 1;
+  }
+  .tour__spot, .tour__dot, .tp__dot, .tbtn, .tp__start { transition: none; }
+}
+
+/* StudyRoom Desk type: Newsreader for tour titles. */
+.tp__title, .tour__title { font-family: var(--cf-font-display, "CF Newsreader", Georgia, serif); font-weight: 500; letter-spacing: -0.01em; }

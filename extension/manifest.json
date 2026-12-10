@@ -1,0 +1,114 @@
+{
+  "manifest_version": 3,
+  "name": "StudyRoom for Canvas",
+  "version": "4.0.1",
+  "description": "A calm study space for Canvas: tidy navigation, deadlines, themes, study sounds and warm light. Not affiliated with Instructure.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "notifications",
+    "offscreen",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.instructure.com/*"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.instructure.com/*"
+      ],
+      "exclude_matches": [
+        "*://*.instructure.com/login*"
+      ],
+      "js": [
+        "content/route-hook.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.instructure.com/*"
+      ],
+      "exclude_matches": [
+        "*://*.instructure.com/login*"
+      ],
+      "js": [
+        "content/core.js",
+        "content/notify.js",
+        "content/route-scope.js",
+        "content/app-shell.js",
+        "content/course-nav-cleaner.js",
+        "content/settings-drawer.js",
+        "content/art.js",
+        "content/course-customizer.js",
+        "content/backdrop.js",
+        "content/deadline-engine.js",
+        "content/deadline-alerts.js",
+        "content/focus-capsule.js",
+        "content/reading-aids.js",
+        "content/contrast-guard.js",
+        "content/columns.js",
+        "content/canvas-notices.js",
+        "content/side-folds.js",
+        "content/widget-dashboard.js",
+        "content/widgets-dialog.js",
+        "content/desk-lamp.js",
+        "content/tour.js"
+      ],
+      "css": [
+        "styles/tokens.css",
+        "styles/app-shell.css",
+        "styles/dashboard.css",
+        "styles/course-page.css",
+        "styles/inbox.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2",
+        "assets/icons/icon-128.png",
+        "styles/drawer.css",
+        "styles/widgets.css",
+        "styles/alerts.css",
+        "styles/shell.css",
+        "styles/notify.css",
+        "styles/tools.css",
+        "styles/widgets-dialog.css",
+        "styles/controls.css",
+        "styles/tour.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "assets/icons/icon-16.png",
+    "48": "assets/icons/icon-48.png",
+    "128": "assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "StudyRoom",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon-16.png",
+      "48": "assets/icons/icon-48.png",
+      "128": "assets/icons/icon-128.png"
+    }
+  },
+  "short_name": "StudyRoom"
+}

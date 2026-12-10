@@ -1,0 +1,200 @@
+/* =========================================================
+   StudyRoom: app-shell.css
+   Editorial Calm full-width shell:
+     Single horizontal top navigation (#cf-top-bar)
+     Unified warm stone workspace (#wrapper) | quiet hairline right panel (#right-side-wrapper)
+   Canvas's native 84px rail (.ic-app-header) stays in the DOM (so its
+   native trays still open on click) but is visually hidden at >=768px.
+   Below 768px Canvas switches to its mobile header.
+   ========================================================= */
+
+#cf-top-bar { display: block; }
+
+@media (min-width: 768px) {
+  body.cf-active .ic-app-header { display: none !important; }
+
+  body.cf-active #wrapper.ic-Layout-wrapper,
+  body.cf-active .ic-Layout-wrapper {
+    margin-left: 0 !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Canvas trays (Courses, Account, Groups, History, Help): slide cleanly from
+     left: 0 directly below our horizontal top bar (and any Canvas notice),
+     styled in our Editorial Calm surface so subsequent screens match seamlessly. */
+  body.cf-active [class*="tray"]:has(> div > div > .navigation-tray-container) {
+    left: 0 !important;
+    top: calc(var(--cf-bar-h, 64px) + var(--cf-notice-h, 0px)) !important;
+    height: calc(100vh - var(--cf-bar-h, 64px) - var(--cf-notice-h, 0px)) !important;
+  }
+  body.cf-active .tray-with-space-for-global-nav {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  body.cf-active .navigation-tray-container,
+  body.cf-active [class*="tray__content"]:has(.navigation-tray-container) {
+    background: var(--cf-bg-card) !important;
+    color: var(--cf-text-primary) !important;
+    border-right: 1px solid var(--cf-border) !important;
+  }
+  body.cf-active .navigation-tray-container :is(h1, h2, h3, p, span, li, div):not(a, button *) {
+    color: var(--cf-text-primary);
+  }
+  body.cf-active .navigation-tray-container a {
+    color: var(--sr-accent) !important;
+  }
+  body.cf-active .navigation-tray-container hr {
+    border-color: var(--cf-border) !important;
+  }
+}
+
+/* ---------- Unified workspace canvas + hairline panes ---------- */
+html:has(body.cf-active),
+body.cf-active {
+  background: var(--cf-bg-canvas) !important;
+}
+body.cf-active :is(#footer, .ic-app-footer) {
+  background: transparent !important;
+  border-top-color: var(--sr-rule, var(--cf-border)) !important;
+}
+
+body.cf-active #right-side-wrapper {
+  border-left: 1px solid var(--sr-rule, var(--cf-border)) !important;
+  background: var(--cf-bg-canvas) !important;
+}
+
+/* Course left navigation (#left-side): sits flush on the left edge with zero
+   double-sidebar squeezing, separated from reading content by one quiet hairline. */
+body.cf-active #left-side {
+  border-right: 1px solid var(--sr-rule, var(--cf-border)) !important;
+  background: var(--cf-bg-shell) !important;
+}
+
+/* ---------- Native breadcrumb bar: our top bar replaces it ----------
+   Its right-hand slot (e.g. Immersive Reader, Student View) is kept
+   when Canvas puts something there. */
+body.cf-active .ic-app-nav-toggle-and-crumbs :is(.ic-app-course-nav-toggle, #courseMenuToggle, .ic-app-crumbs) { display: none !important; }
+body.cf-active .ic-app-nav-toggle-and-crumbs:not(:has(.right-of-crumbs > :not([hidden], .hidden, .screenreader-only))) { display: none !important; }
+body.cf-active .ic-app-nav-toggle-and-crumbs {
+  justify-content: flex-end !important;
+  padding: 8px 28px !important;
+  min-height: 0 !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+}
+body.cf-active.cf-crumb-tools #wrapper > .ic-app-nav-toggle-and-crumbs {
+  position: fixed !important; z-index: 31;
+  top: var(--cf-tools-y, 30px); left: var(--cf-tools-x, 0px); translate: 0 -50%;
+  width: auto !important; padding: 0 !important; margin: 0 !important;
+}
+body.cf-active.cf-crumb-tools #wrapper > .ic-app-nav-toggle-and-crumbs .right-of-crumbs { margin: 0 !important; }
+
+/* Our horizontal top bar stays pinned at top; page scrolls cleanly under it. */
+#cf-top-bar {
+  position: sticky;
+  top: var(--cf-notice-h, 0px);
+  z-index: 30;
+  transition: top 160ms var(--cf-ease);
+}
+
+/* School alert banners that sit in the page flow above Canvas's layout, e.g.
+   UNC's emergency alert: <iframe id="alertFrame"> as the first child of
+   #application, an inline iframe holding a light document.
+   - display: block removes the inline line-box gap (7px under the banner).
+   - color-scheme: light matches the banner's own document. When the schemes
+     differ (our dark themes), Chrome paints an opaque white backdrop behind
+     the iframe, which showed as white bands around the yellow strip.
+   The banner itself (content, size, colors) is left exactly as the school
+   made it. Only #alertFrame, and no !important: Canvas keeps hidden helper
+   iframes in #application (#post_message_forwarding, display:none inline),
+   and forcing those visible drew an empty 300x150 box under the footer. */
+body.cf-active #alertFrame {
+  display: block;
+  color-scheme: light;
+}
+
+/* A Canvas notice at the top of the window (content/canvas-notices.js):
+   our top bar and workspace move down cleanly below it. Notice itself untouched. */
+@media (min-width: 768px) {
+  html body.cf-active #wrapper.ic-Layout-wrapper {
+    padding-top: var(--cf-notice-h, 0px) !important;
+    transition: padding-top 160ms var(--cf-ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body.cf-active :is(#cf-top-bar, #wrapper.ic-Layout-wrapper) { transition: none !important; }
+}
+
+/* Canvas's skip link: visible above the top bar on keyboard focus. */
+body.cf-active #skip_navigation_link:focus {
+  z-index: 2147483000 !important;
+  left: 16px !important;
+  top: 12px !important;
+  padding: 8px 14px !important;
+  border-radius: var(--cf-radius-full) !important;
+  background: var(--cf-bg-card) !important;
+  color: var(--cf-text-primary) !important;
+  box-shadow: var(--cf-shadow-floating) !important;
+}
+
+/* Focus banner on: leave room at the bottom of the page so nothing is covered. */
+body.cf-active.cf-focus-banner #content { padding-bottom: 88px !important; }
+
+/* ---------- Page tools in the course title bar ----------
+   Canvas's Immersive Reader and the course's Notebook link, moved (not
+   copied) into one pill container at the right of the course title. */
+body.cf-active .header-bar.page-toolbar:has(#cf-page-tools) { display: flex !important; align-items: center !important; gap: 16px; }
+body.cf-active .header-bar.page-toolbar:has(#cf-page-tools) .page-toolbar-end { margin-left: auto !important; display: flex !important; align-items: center !important; }
+body.cf-active #cf-page-tools {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 3px; gap: 0;
+  border: 1px solid var(--cf-border); border-radius: var(--sr-shape-control, 12px);
+  background: var(--cf-bg-card);
+}
+body.cf-active #cf-page-tools > * { position: relative; }
+body.cf-active #cf-page-tools > :not(:last-child) { margin-right: 1px; }
+body.cf-active #cf-page-tools > :not(:last-child)::after {
+  content: ""; position: absolute; right: -1px; top: 8px; bottom: 8px; width: 1px;
+  background: var(--cf-border);
+}
+body.cf-active #cf-page-tools :is(#immersive_reader_mount_point button, #notebook-link) {
+  display: inline-flex !important; align-items: center; gap: 8px;
+  height: 32px !important; min-height: 0 !important; padding: 0 14px !important; margin: 0 !important;
+  border: 0 !important; border-radius: var(--sr-shape-control, 12px) !important; box-shadow: none !important;
+  background: transparent !important; color: var(--cf-text-primary) !important;
+  font: 500 14px/1 var(--cf-font, system-ui, sans-serif) !important; text-decoration: none !important; white-space: nowrap;
+}
+body.cf-active #cf-page-tools :is(#immersive_reader_mount_point button, #notebook-link):hover {
+  background: color-mix(in srgb, var(--cf-text-primary) 7%, transparent) !important;
+}
+/* Immersive Reader is an InstUI button: its inner content span draws its
+   own border and fill, which showed as a box inside our pill. */
+body.cf-active #cf-page-tools #immersive_reader_mount_point :is(button, a, [role="button"]) * { background: transparent !important; border-color: transparent !important; box-shadow: none !important; color: inherit !important; }
+body.cf-active #cf-page-tools #notebook-link::before {
+  content: ""; width: 15px; height: 15px; flex: none; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* ---------- Calendar (/calendar) Editorial Calm restyle ---------- */
+body.cf-active[data-canvas-page="calendar"] {
+  background: var(--cf-bg-canvas) !important;
+  color: var(--cf-text-primary);
+}
+body.cf-active[data-canvas-page="calendar"] :is(#application, #wrapper, #main, #not_right_side, #content-wrapper, #content, #calendar-app, #calendar_header, #right-side-wrapper, #right-side) {
+  background: transparent !important;
+}
+body.cf-active[data-canvas-page="calendar"] :is(.fc-view-container, #minical, #calendars-context-list, .calendar_list) {
+  border-radius: 16px !important;
+  border-color: var(--cf-border) !important;
+  background: var(--cf-bg-card) !important;
+}
+body.cf-active.cf-dark[data-canvas-page="calendar"] :is(.fc-day-header, .fc-day-number, .fc-widget-header, .fc-widget-content, td, th) {
+  border-color: var(--cf-border) !important;
+  color: var(--cf-text-primary) !important;
+}
+body.cf-active[data-canvas-page="calendar"] :is(.btn, .Button) {
+  border-radius: var(--sr-shape-control, 12px) !important;
+}
+
+body.cf-active.cf-page-tools #section-tabs li.cf-moved-from:not(:has(*)) { display: none; }

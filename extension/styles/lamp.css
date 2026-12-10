@@ -1,0 +1,41 @@
+/* StudyRoom: the focus banner (shadow root #cf-lamp). Bottom left, beside
+   the menu. Warm neutrals; amber glow while the warm light is on. */
+
+:host(#cf-lamp) {
+  all: initial;
+  position: fixed; left: 216px; bottom: 16px; z-index: 2147483000;
+  --lamp: #f5a524;
+  font-family: var(--cf-font, system-ui, sans-serif);
+}
+.fb {
+  display: flex; align-items: center; gap: 10px;
+  max-width: min(460px, calc(100vw - 260px));
+  min-height: 52px; padding: 8px 8px 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: color-mix(in srgb, #1b1714 92%, transparent);
+  color: #f4ece2;
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  animation: fb-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fb.is-lit { border-color: color-mix(in srgb, var(--lamp) 45%, transparent); box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.6), 0 0 0 4px color-mix(in srgb, var(--lamp) 10%, transparent); }
+@keyframes fb-in { from { opacity: 0; transform: translateY(8px); } }
+.fb__mark { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); color: #f4ece2; }
+.fb.is-lit .fb__mark { background: radial-gradient(circle at 50% 40%, #ffd27a, var(--lamp)); color: #3a2405; box-shadow: 0 0 16px 2px color-mix(in srgb, var(--lamp) 50%, transparent); }
+.fb__text { display: grid; gap: 1px; min-width: 0; flex: 1; padding: 2px 4px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fb__text:hover { background: rgba(255, 255, 255, 0.06); }
+.fb__k { color: #bfb2a3; font-size: 11.5px; font-weight: 600; }
+.fb__v { overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.fb__time { flex: none; padding: 0 4px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* A close button you can't miss: labelled, filled, full height of a finger. */
+.fb__close {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: 36px; padding: 0 14px 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1); color: #fff;
+  font: 600 14px var(--cf-font, system-ui, sans-serif); cursor: pointer;
+}
+.fb__close:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.28); }
+:focus-visible { outline: 2px solid var(--cf-accent, #0B57D0); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .fb { animation: none; } }

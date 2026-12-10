@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>StudyRoom</title>
+  <link rel="stylesheet" href="styles/controls.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <h1>studyroom<span class="sr-dot">.</span></h1>
+    <button class="onoff" id="enabled" type="button" role="switch" aria-checked="true" aria-label="StudyRoom on or off"><span class="onoff__thumb" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 12.5l4 4 8-9"/></svg></span></button>
+  </header>
+  <p class="desc" id="status">On.</p>
+  <button class="btn" id="customize" type="button">Open settings <kbd id="kbd">⌘,</kbd></button>
+  <div id="custom" hidden>
+    <p class="desc">This site isn't on instructure.com. If it's your school's Canvas, turn StudyRoom on here.</p>
+    <button class="btn btn--ghost" id="add" type="button">Turn on for this site</button>
+  </div>
+  <p class="legal" id="legal">Not affiliated with Instructure (Canvas LMS).</p>
+  <script src="popup.js"></script>
+</body>
+</html>
